@@ -129,3 +129,7 @@ figure figcaption { color:var(--muted); font-size:.86rem; margin-top:7px }
 @media (max-width:650px) {
   .tool-grid { grid-template-columns:1fr }
 }
+
+@media (min-width:1050px) {
+  .browser-tool-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
