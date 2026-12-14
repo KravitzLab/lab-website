@@ -81,3 +81,20 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
   .section { padding-block:36px }
   .feature { padding:22px; gap:20px }
 }
+
+.editorial-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px }
+.editorial-grid h3 { margin-top:16px }
+.editorial-image { width:100%; height:auto; border-radius:12px; background:#211c27 }
+.editorial-grid .editorial-image { aspect-ratio:16/9; object-fit:cover }
+.editorial-grid .circuit-image { object-fit:contain; padding:12px; background:#f0ebf7 }
+.research-story { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; gap:32px }
+.research-story .editorial-image { max-height:340px; object-fit:contain }
+.research-story .circuit-image { background:#f0ebf7 }
+.equipment-image { background:#fff }
+figure figcaption { color:var(--muted); font-size:.86rem; margin-top:7px }
+.text-column { max-width:68ch }
+.hardware-spotlight { margin-bottom:25px }
+.fed-map { display:block; width:100%; height:clamp(320px,62vw,520px); margin-top:16px; border:1px solid var(--line); border-radius:12px; background:var(--lilac) }
+@media (max-width:650px) {
+  .editorial-grid,.research-story { grid-template-columns:1fr; gap:20px }
+}
