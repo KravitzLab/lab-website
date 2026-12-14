@@ -117,7 +117,10 @@ figure figcaption { color:var(--muted); font-size:.86rem; margin-top:7px }
 .theme-toggle:hover { background:var(--lilac) }
 .theme-sun, [data-theme="dark"] .theme-moon { display:none }
 [data-theme="dark"] .theme-sun { display:inline }
-[data-theme="dark"] .brand img { background:#f8f4fa; border-radius:5px; padding:3px }
+[data-theme="dark"] .brand img {
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
 .tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px }
 .tool-card { display:flex; flex-direction:column; padding:0; overflow:hidden }
 .tool-card img {
