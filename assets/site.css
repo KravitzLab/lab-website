@@ -33,6 +33,8 @@ p { margin-top:.7rem }
 .hero { display:grid; grid-template-columns:1fr 1.12fr; gap:46px; align-items:center; padding-block:72px 65px }
 .hero h1 { max-width:12ch }
 .hero-photo { width:100%; height:auto; border-radius:var(--radius) }
+.hero-photo-dark, [data-theme="dark"] .hero-photo-light { display:none }
+[data-theme="dark"] .hero-photo-dark { display:block }
 .hero figcaption { margin-top:8px; color:var(--muted); font-size:.84rem }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:23px; align-items:center }
 .button { background:var(--button); color:white; font-weight:700; padding:.61rem 1.05rem; border:1px solid var(--button); border-radius:9px; text-decoration:none }
