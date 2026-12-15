@@ -6,7 +6,7 @@
 
 | Update | File |
 | --- | --- |
-| Lab members and alumni | [_includes/people.html](_includes/people.html) |
+| Lab member photos, roles, bios, and alumni | [_includes/people.html](_includes/people.html) |
 | Research themes, featured papers, tool papers, and bibliography link | [_includes/research.html](_includes/research.html) |
 | Talks, slides, and recordings | [_includes/talks.html](_includes/talks.html) |
 | Hardware and analysis apps | [_includes/tools.html](_includes/tools.html) |
@@ -15,6 +15,13 @@
 | Homepage opening text or lab photo | [index.html](index.html) |
 
 The site is one scrolling homepage plus the FED3 map. Edit the file listed above and GitHub Pages publishes the change when it is merged.
+
+## Update your photo or bio
+
+1. Open [_includes/people.html](_includes/people.html) and search for your name. Your profile is the surrounding `<article class="card person">` block.
+2. **Photo.** Upload a square JPG, PNG, or WebP headshot to [assets/](assets/) on the branch for your update. Use a filename like `first-last.jpg`. In your profile, change the filename in the image's `src` and keep the `{{ page.root }}assets/` prefix. For example, `src="{{ page.root }}assets/first-last.jpg"`.
+3. **Bio and role.** Edit the text in the first plain `<p>…</p>` below your role to update your bio. Edit `<p class="role">…</p>` to update your role. Your email is on the separate `mailto:` line.
+4. Include the profile edit and any new photo in the same pull request. After it is merged, check the [People section](https://kravitzlab.github.io/lab-website/#people).
 
 ## Make an edit in GitHub
 
