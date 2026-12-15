@@ -28,7 +28,7 @@
     {% if page.home %}<div class="site-tabs">{% endif %}
     <nav aria-label="Main navigation">
       <ul>
-        {% assign tabs = 'research people talks tools contact' | split: ' ' %}
+        {% assign tabs = 'research people talks tools funding contact' | split: ' ' %}
         {% for tab in tabs %}
         <li><a href="{% unless page.home %}{{ page.root }}{% endunless %}#{{ tab }}"{% if page.nav == tab %} aria-current="page"{% endif %}>{{ tab | capitalize }}</a></li>
         {% endfor %}

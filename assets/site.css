@@ -260,3 +260,16 @@ main:not(:has(.section)) { padding-bottom:36px }
 }
 
 #hardware > :is(.feature, .card) { margin-bottom:24px }
+
+.funding-awards article { display:grid; align-content:start; gap:.6rem }
+.funding-awards .funding-meta { margin:0; color:var(--muted); font-size:.85rem }
+.funding-support h3 { font-size:1.125rem }
+.funding-support ul {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap:.6rem 1.75rem;
+  margin:0;
+  padding:0;
+  list-style:none;
+  font-size:.9rem;
+}
