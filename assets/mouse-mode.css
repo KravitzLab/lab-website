@@ -35,6 +35,16 @@
   font-variant-numeric: tabular-nums;
   margin-inline-start: -.35rem;
 }
+#mousePelletCount { inline-size: 4ch; }
+#mousePelletHigh { inline-size: 7ch; white-space: nowrap; }
+
+/* Reserve the score space when Mouse Mode is off. */
+#mousePelletCount[hidden],
+#mousePelletHigh[hidden] {
+  display: inline-block;
+  visibility: hidden;
+}
+
 .mouse-runway {
   position: absolute;
   inset: auto 0 0;
