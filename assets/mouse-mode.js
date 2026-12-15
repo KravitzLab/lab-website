@@ -3,7 +3,8 @@
   const button = document.getElementById('mouseModeToggle');
   const template = document.getElementById('mousePatrol');
   const runway = template.parentElement;
-  const logo = button.closest('.site-header').querySelector('.brand');
+  const header = button.closest('.site-header');
+  const logo = header.querySelector('.brand');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let enabled = false,
     raf = 0,
@@ -11,6 +12,7 @@
     mice = [],
     encounters = [],
     groundCrown = null;
+  let pellet = null;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const limits = () => ({
     max: Math.max(0, runway.clientWidth - 66),
@@ -269,10 +271,76 @@
     m.el.classList.add('walking');
     if (m.flee > 0) m.el.classList.add('fleeing');
   }
+  function clearPellet() {
+    if (!pellet) return;
+    pellet.el.remove();
+    pellet = null;
+    for (const m of mice) {
+      m.el.classList.remove('sniffing', 'walking', 'fleeing');
+      m.wait = 0;
+      next(m);
+    }
+  }
+
+  function feed(dt) {
+    const x = clamp(pellet.x, 7, runway.clientWidth - 7);
+    const { max } = limits();
+    pellet.el.style.left = x + 'px';
+    let allArrived = true;
+    for (const m of mice) {
+      // Each mouse approaches nose-first from its original side.
+      const target = clamp(x - (m.feedingDirection === 1 ? 56 : 10), 0, max);
+      const distance = target - m.x;
+      const arrived = Math.abs(distance) < 2;
+      if (!arrived) {
+        allArrived = false;
+        m.dir = Math.sign(distance);
+        m.x += m.dir * Math.min(Math.abs(distance), 280 * dt);
+      } else {
+        m.dir = m.feedingDirection;
+      }
+      m.el.classList.toggle('walking', !arrived);
+      m.el.classList.toggle('sniffing', arrived);
+      draw(m);
+    }
+    if (allArrived) {
+      pellet.eaten += dt;
+      pellet.el.style.scale = String(Math.max(0, 1 - pellet.eaten / 0.65));
+      if (pellet.eaten >= 0.65) clearPellet();
+    }
+  }
+
+  header.addEventListener('click', (event) => {
+    if (!enabled || event.target.closest('a, button')) return;
+    clearPellet();
+    const bounds = runway.getBoundingClientRect();
+    const x = clamp(event.clientX - bounds.left, 7, runway.clientWidth - 7);
+    const el = document.createElement('span');
+    el.className = 'mouse-pellet';
+    el.style.left = x + 'px';
+    el.style.setProperty('--pellet-drop', Math.min(0, event.clientY - bounds.bottom + 14) + 'px');
+    runway.append(el);
+    pellet = { el, x, eaten: 0 };
+    encounters = [];
+    for (const m of mice) {
+      clearRoyal(m);
+      m.social = false;
+      m.jump = 0;
+      m.flee = 0;
+      m.feedingDirection = x < 56 ? -1 : x > runway.clientWidth - 56 ? 1 : m.x + 33 < x ? 1 : -1;
+      m.el.classList.remove('fleeing');
+    }
+  });
+
   function tick(now) {
     if (!enabled || document.hidden || reduced.matches) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
+    if (pellet) {
+      feed(dt);
+      raf = requestAnimationFrame(tick);
+      return;
+    }
     if (groundCrown)
       groundCrown.cooldown = Math.max(0, groundCrown.cooldown - dt);
     social(dt);
@@ -348,6 +416,7 @@
   }
   function set(on) {
     stop();
+    clearPellet();
     if (groundCrown) {
       groundCrown.el.remove();
       groundCrown = null;
@@ -398,17 +467,13 @@
           grantRoyal(m);
         }
         el.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0) return;
+          if (e.button !== 0 || pellet) return;
           e.preventDefault();
           e.stopPropagation();
           try {
             el.setPointerCapture(e.pointerId);
           } catch {}
           flee(m, e);
-        });
-        el.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
         });
         mice.push(m);
         next(m);
@@ -423,6 +488,7 @@
     (e) => {
       if (
         !enabled ||
+        pellet ||
         reduced.matches ||
         document.hidden ||
         e.pointerType !== 'mouse' ||

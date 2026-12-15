@@ -231,3 +231,25 @@
     animation: none;
   }
 }
+
+.mouse-pellet {
+  position: absolute;
+  bottom: 8px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 1px solid #9b7040;
+  border-radius: 50%;
+  background: #d7ac73;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mouse-pellet { animation: mouse-pellet-drop .22s ease-in both; }
+}
+
+@keyframes mouse-pellet-drop {
+  from { transform: translateY(var(--pellet-drop)); }
+  to { transform: translateY(0); }
+}
