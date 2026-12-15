@@ -27,6 +27,7 @@
   border-color: var(--purple);
   background: var(--lilac);
 }
+#mousePelletHigh,
 #mousePelletCount {
   color: var(--muted);
   flex: none;
