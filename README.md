@@ -10,11 +10,11 @@
 | Research themes, featured papers, tool papers, and bibliography link | [_includes/research.html](_includes/research.html) |
 | Talks, slides, and recordings | [_includes/talks.html](_includes/talks.html) |
 | Hardware and analysis apps | [_includes/tools.html](_includes/tools.html) |
-| FED3 tutorials and map | [fed3/index.html](fed3/index.html) |
+| FED3 map | [fed3.html](fed3.html) |
 | Contact information | [_includes/contact.html](_includes/contact.html) |
 | Homepage opening text or lab photo | [index.html](index.html) |
 
-Each section on the homepage shares its content with its standalone page. Edit the file listed above once and GitHub Pages updates both when the change is merged.
+The site is one scrolling homepage plus the FED3 map. Edit the file listed above and GitHub Pages publishes the change when it is merged.
 
 ## Make an edit in GitHub
 

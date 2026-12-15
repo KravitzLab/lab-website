@@ -2,9 +2,6 @@
 layout: "default"
 home: true
 root: "./"
-title_tag: h2
-section_tag: h3
-item_tag: h4
 title: "Kravitz Lab | Washington University in St. Louis"
 description: "The Kravitz Lab studies how brain circuits impact eating, over-eating, and obesity in mice."
 ---
@@ -24,6 +21,6 @@ description: "The Kravitz Lab studies how brain circuits impact eating, over-eat
 {% for chapter in chapters %}
 <section class="site-chapter" id="{{ chapter }}" aria-labelledby="{{ chapter }}-title">
   {% assign chapter_file = chapter | append: '.html' %}
-  {% include {{ chapter_file }} heading_id=chapter %}
+  {% include {{ chapter_file }} %}
 </section>
 {% endfor %}
