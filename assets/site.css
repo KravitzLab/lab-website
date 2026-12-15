@@ -140,6 +140,8 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 }
 
 .research-title .actions { gap:12px 24px }
+.research-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem 1rem }
+.research-title p { margin:0; font-size:.875rem; font-weight:650 }
 .research-paper-grid {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,38px); margin-top:27px;
 }
