@@ -45,8 +45,21 @@
 }
 
 /* Keep navigation clickable wherever it overlaps a mouse. */
-.header-inner :is(nav a, button) {
+.header-inner :is(nav a, button:not(.theme-toggle)) {
   position: relative;
+  z-index: 3;
+}
+
+.header-inner .theme-toggle {
+  position: relative;
+}
+
+/* Keep the theme button's hit area above the mice and its icon below them. */
+.header-inner .theme-toggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   z-index: 3;
 }
 
