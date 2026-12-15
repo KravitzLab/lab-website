@@ -296,3 +296,15 @@ main:not(:has(.section)) { padding-bottom:36px }
 .site-chapter h3:not(.chapter-heading) { font-size:clamp(2.15rem,5vw,4.3rem) }
 .site-chapter .card h3 { font-size:clamp(1.2rem,2.5vw,1.65rem) }
 .site-chapter .contact-title { margin-bottom:clamp(40px,7vw,90px) }
+
+.parallax-frame {
+  min-width:0;
+  overflow:hidden;
+  border-radius:12px;
+}
+.story-tile .parallax-frame { border-radius:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .parallax-frame > img {
+    transform:translateY(var(--parallax-y,0px)) scale(1.13);
+  }
+}

@@ -9,6 +9,7 @@ const navGroups = Array.from(document.querySelectorAll('.site-header nav, .jump-
   })).filter(item => item.section),
 })).filter(group => group.items.length);
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const parallaxFrames = document.querySelectorAll('.parallax-frame');
 let frame = 0;
 
 function paintScroll() {
@@ -19,6 +20,16 @@ function paintScroll() {
     header.style.setProperty('--scroll-progress', progress);
   }
   const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+  if (!motion.matches) {
+    for (const panel of parallaxFrames) {
+      const { top, bottom, height } = panel.getBoundingClientRect();
+      if (bottom < headerBottom || top > window.innerHeight || !height) continue;
+      const center = top + height / 2;
+      const travel = (center - window.innerHeight / 2) / ((window.innerHeight + height) / 2);
+      const distance = Math.min(height * 0.06, 22);
+      panel.style.setProperty('--parallax-y', (Math.max(-1, Math.min(1, travel)) * distance).toFixed(2) + 'px');
+    }
+  }
   for (const group of navGroups) {
     const { nav, items } = group;
     const threshold = headerBottom + 110;
