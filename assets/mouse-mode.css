@@ -37,7 +37,7 @@
 }
 
 /* Keep navigation clickable wherever it overlaps a mouse. */
-.header-inner :is(a, button) {
+.header-inner :is(nav a, button) {
   position: relative;
   z-index: 3;
 }
