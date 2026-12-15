@@ -15,7 +15,6 @@
 | Contact information | [_includes/contact.html](_includes/contact.html) |
 | Homepage opening text or lab photo | [index.html](index.html) |
 
-The site is one scrolling homepage plus the FED3 map. Edit the file listed above and GitHub Pages publishes the change when it is merged.
 
 ## Update your photo or bio
 
@@ -25,13 +24,5 @@ Open [people/](people/) and choose the folder with your name.
 - **Photo:** In the same folder, choose **Add file → Upload files** and upload a square JPG named `photo.jpg` to replace your current headshot.
 - **Submit:** Commit the changes to a branch and open a pull request. If you’re updating both files, use the same branch.
 
-## Make an edit in GitHub
-
-1. Open the file and click the pencil icon (**Edit this file**). Use your browser's Find to locate the name, title, or link you want to change.
-2. To add a paper, tool, or talk, copy a nearby entry from `<article` through `</article>`. Replace the text and links in the copy. For a photo, upload the image to [assets/](assets/) on the same branch and change the filename in the copied `src`. Keep the existing `{{ page.root }}assets/` prefix in shared sections.
-3. Click **Commit changes**, choose **Create a new branch for this commit and start a pull request**, and open the pull request. Use **Files changed** to review the edit before it is merged. If you lack write access, GitHub can create a fork for your pull request.
-4. After the merge, check the [live site](https://kravitzlab.github.io/lab-website/). If the change hasn't appeared yet, check [Actions](https://github.com/KravitzLab/lab-website/actions) for the Pages deployment.
-
-Research thumbnails are cropped panels from the linked papers or are labeled as related images. Store new thumbnails in [assets/papers/](assets/papers/) and include the original figure and panel label in the image description.
 
 For changes that need a new footer version, update `site_version` once in [_config.yml](_config.yml). GitHub Pages builds the site using Jekyll. The common header and footer are in [_layouts/default.html](_layouts/default.html), and shared styles and scripts are in [assets/](assets/).
