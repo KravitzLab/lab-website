@@ -35,7 +35,6 @@ p { margin-top:.7rem }
 .hero-photo { width:100%; height:auto; border-radius:var(--radius) }
 .hero-photo-dark, [data-theme="dark"] .hero-photo-light { display:none }
 [data-theme="dark"] .hero-photo-dark { display:block }
-.hero figcaption { margin-top:8px; color:var(--muted); font-size:.84rem }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:23px; align-items:center }
 .button { background:var(--button); color:white; font-weight:700; padding:.61rem 1.05rem; border:1px solid var(--button); border-radius:999px; text-decoration:none }
 .button:hover { background:var(--button-hover); color:white }
@@ -94,7 +93,6 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 .research-story .editorial-image { max-height:340px; object-fit:contain }
 .research-story .circuit-image { background:var(--figure-back) }
 .equipment-image { background:var(--white) }
-figure figcaption { color:var(--muted); font-size:.86rem; margin-top:7px }
 .text-column { max-width:68ch }
 .hardware-spotlight { margin-bottom:25px }
 .fed-map { display:block; width:100%; height:clamp(320px,62vw,520px); margin-top:16px; border:1px solid var(--line); border-radius:12px; background:var(--lilac) }
@@ -194,13 +192,11 @@ html {
   content:"";
   transform:rotate(-13deg) scale(1.16);
 }
+.hero figure > a { display:block; border-radius:var(--radius) }
 .hero-photo {
   position:relative;
   box-shadow:0 14px 30px -19px #171022ae;
 }
-.hero figcaption { margin-top:14px }
-.hero figcaption a { font-weight:720 }
-.hero figcaption span { margin-left:4px }
 .feature {
   background:linear-gradient(128deg,var(--lilac),var(--figure-back));
 }
@@ -215,12 +211,11 @@ html {
   background:var(--white);
 }
 .story-tile .editorial-image { border-radius:0 }
-.story-tile h3,.story-tile p { margin-inline:clamp(18px,3vw,30px) }
+.story-tile h3 { margin-inline:clamp(18px,3vw,30px) }
 .story-tile h3 { font-size:clamp(1.4rem,3vw,2.7rem); margin-top:20px }
 .story-tile h3 a { color:var(--ink); text-decoration:none }
 .story-tile h3 a:is(:hover,:focus-visible) { color:var(--purple); text-decoration:underline }
 .story-tile h3 a::after { content:" ↗︎"; color:var(--purple); font-size:.72em }
-.story-tile p { color:var(--muted) }
 .home-tools { margin-top:8px }
 .jump-nav {
   position:sticky;
@@ -275,6 +270,7 @@ main:not(:has(.section)) { padding-bottom:36px }
   .hero h1 { max-width:13ch }
 }
 @media (max-width:650px) {
+  .site-header { top:calc(-1 * var(--brand-row-height,60px)) }
   .header-inner { gap:6px }
   .header-inner nav { width:100%; overflow-x:auto; scrollbar-width:thin }
   .header-inner nav ul { flex-wrap:nowrap; width:max-content; padding:0 3px 4px }

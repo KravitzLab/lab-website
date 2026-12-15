@@ -1,4 +1,6 @@
 const header = document.querySelector('.site-header');
+const mainNav = header?.querySelector('nav');
+const compactHeader = window.matchMedia('(max-width:650px)');
 const jumpLinks = Array.from(document.querySelectorAll('.jump-nav a'), link => ({
   link,
   section: document.getElementById(link.hash.slice(1)),
@@ -14,7 +16,7 @@ function paintScroll() {
     header.style.setProperty('--scroll-progress', progress);
   }
   if (jumpLinks.length) {
-    const threshold = (header?.offsetHeight ?? 0) + 110;
+    const threshold = (header?.getBoundingClientRect().bottom ?? 0) + 110;
     const current = jumpLinks.findLast(({ section }) => section.getBoundingClientRect().top <= threshold);
     for (const item of jumpLinks) {
       if (item === current) item.link.setAttribute('aria-current', 'location');
@@ -28,7 +30,14 @@ function requestPaint() {
 }
 
 function resizeHeader() {
-  if (header) document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+  if (header && mainNav) {
+    const brandRow = compactHeader.matches
+      ? Math.round(mainNav.getBoundingClientRect().top - header.getBoundingClientRect().top)
+      : 0;
+    const root = document.documentElement.style;
+    root.setProperty('--brand-row-height', brandRow + 'px');
+    root.setProperty('--header-height', (header.offsetHeight - brandRow) + 'px');
+  }
   requestPaint();
 }
 
@@ -43,7 +52,7 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype && !motio
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       reveal.unobserve(entry.target);
-      if (!motion.matches && entry.boundingClientRect.top > (header?.offsetHeight ?? 0)) {
+      if (!motion.matches && entry.boundingClientRect.top > (header?.getBoundingClientRect().bottom ?? 0)) {
         entry.target.animate(
           [{ opacity: 0.8, transform: 'translateY(14px)' }, { opacity: 1, transform: 'translateY(0)' }],
           { duration: 480, easing: 'cubic-bezier(.2,.75,.25,1)' },
