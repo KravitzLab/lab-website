@@ -12,13 +12,15 @@
     mice = [],
     encounters = [],
     groundCrown = null;
-  let pellet = null;
+  const pellets = [];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const limits = () => ({
     max: Math.max(0, runway.clientWidth - 66),
     y: Math.max(0, runway.clientHeight - 38),
   });
+  const walkingSpeed = () => 28 + Math.random() * 24;
   function next(m) {
+    m.speed = walkingSpeed();
     const { max } = limits(),
       rect = logo.getBoundingClientRect(),
       base = runway.getBoundingClientRect();
@@ -271,48 +273,71 @@
     m.el.classList.add('walking');
     if (m.flee > 0) m.el.classList.add('fleeing');
   }
-  function clearPellet() {
-    if (!pellet) return;
-    pellet.el.remove();
-    pellet = null;
+  function resumeWandering() {
     for (const m of mice) {
-      m.el.classList.remove('sniffing', 'walking', 'fleeing');
+      m.food = null;
+      m.nibbling = false;
+      m.el.classList.remove('sniffing', 'walking');
       m.wait = 0;
       next(m);
     }
   }
 
   function feed(dt) {
-    const x = clamp(pellet.x, 7, runway.clientWidth - 7);
     const { max } = limits();
-    pellet.el.style.left = x + 'px';
-    let allArrived = true;
+    for (const food of pellets) {
+      food.x = clamp(food.x, 7, runway.clientWidth - 7);
+      food.el.style.left = food.x + 'px';
+      food.eaters = 0;
+    }
+
     for (const m of mice) {
-      // Each mouse approaches nose-first from its original side.
-      const target = clamp(x - (m.feedingDirection === 1 ? 56 : 10), 0, max);
-      const distance = target - m.x;
-      const arrived = Math.abs(distance) < 2;
-      if (!arrived) {
-        allArrived = false;
-        m.dir = Math.sign(distance);
-        m.x += m.dir * Math.min(Math.abs(distance), 280 * dt);
-      } else {
-        m.dir = m.feedingDirection;
+      const center = m.x + 33;
+      let food = m.nibbling && pellets.includes(m.food) ? m.food : null;
+      if (!food) {
+        food = pellets.reduce((nearest, candidate) =>
+          Math.abs(candidate.x - center) < Math.abs(nearest.x - center)
+            ? candidate
+            : nearest,
+        );
       }
-      m.el.classList.toggle('walking', !arrived);
-      m.el.classList.toggle('sniffing', arrived);
+      if (food !== m.food) {
+        m.food = food;
+        m.speed = walkingSpeed();
+        m.feedingDirection = food.x < 56 ? -1
+          : food.x > runway.clientWidth - 56 || center < food.x ? 1 : -1;
+      }
+
+      const target = clamp(food.x - (m.feedingDirection === 1 ? 56 : 10), 0, max);
+      const distance = target - m.x;
+      m.nibbling = Math.abs(distance) < 2;
+      if (m.nibbling) {
+        m.dir = m.feedingDirection;
+        food.eaters++;
+      } else {
+        m.dir = Math.sign(distance);
+        m.x += m.dir * Math.min(Math.abs(distance), m.speed * dt);
+      }
+      m.el.classList.toggle('walking', !m.nibbling);
+      m.el.classList.toggle('sniffing', m.nibbling);
       draw(m);
     }
-    if (allArrived) {
-      pellet.eaten += dt;
-      pellet.el.style.scale = String(Math.max(0, 1 - pellet.eaten / 0.65));
-      if (pellet.eaten >= 0.65) clearPellet();
+
+    for (let i = pellets.length - 1; i >= 0; i--) {
+      const food = pellets[i];
+      food.remaining = Math.max(0, food.remaining - dt * food.eaters / 1.2);
+      food.el.style.scale = String(food.remaining);
+      if (food.remaining === 0) {
+        food.el.remove();
+        pellets.splice(i, 1);
+      }
     }
+    if (!pellets.length) resumeWandering();
   }
 
   header.addEventListener('click', (event) => {
     if (!enabled || event.target.closest('a, button')) return;
-    clearPellet();
+    const firstPellet = pellets.length === 0;
     const bounds = runway.getBoundingClientRect();
     const x = clamp(event.clientX - bounds.left, 7, runway.clientWidth - 7);
     const el = document.createElement('span');
@@ -320,14 +345,14 @@
     el.style.left = x + 'px';
     el.style.setProperty('--pellet-drop', Math.min(0, event.clientY - bounds.bottom + 14) + 'px');
     runway.append(el);
-    pellet = { el, x, eaten: 0 };
+    pellets.push({ el, x, remaining: 1 });
+    if (!firstPellet) return;
     encounters = [];
     for (const m of mice) {
       clearRoyal(m);
       m.social = false;
       m.jump = 0;
       m.flee = 0;
-      m.feedingDirection = x < 56 ? -1 : x > runway.clientWidth - 56 ? 1 : m.x + 33 < x ? 1 : -1;
       m.el.classList.remove('fleeing');
     }
   });
@@ -336,7 +361,7 @@
     if (!enabled || document.hidden || reduced.matches) return;
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
-    if (pellet) {
+    if (pellets.length) {
       feed(dt);
       raf = requestAnimationFrame(tick);
       return;
@@ -416,7 +441,7 @@
   }
   function set(on) {
     stop();
-    clearPellet();
+    for (const food of pellets.splice(0)) food.el.remove();
     if (groundCrown) {
       groundCrown.el.remove();
       groundCrown = null;
@@ -449,7 +474,6 @@
           target: 0,
           wait: Math.random() * 1.5,
           dir: 1,
-          speed: 28 + Math.random() * 24,
           lane: (i % 2) * 9,
           social: false,
           cooldown: 0,
@@ -467,7 +491,7 @@
           grantRoyal(m);
         }
         el.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 || pellet) return;
+          if (e.button !== 0 || pellets.length) return;
           e.preventDefault();
           e.stopPropagation();
           try {
@@ -488,7 +512,7 @@
     (e) => {
       if (
         !enabled ||
-        pellet ||
+        pellets.length ||
         reduced.matches ||
         document.hidden ||
         e.pointerType !== 'mouse' ||
