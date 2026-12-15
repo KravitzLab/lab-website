@@ -23,6 +23,6 @@ Each section on the homepage shares its content with its standalone page. Edit t
 3. Click **Commit changes**, choose **Create a new branch for this commit and start a pull request**, and open the pull request. Use **Files changed** to review the edit before it is merged. If you lack write access, GitHub can create a fork for your pull request.
 4. After the merge, check the [live site](https://kravitzlab.github.io/lab-website/). If the change hasn't appeared yet, check [Actions](https://github.com/KravitzLab/lab-website/actions) for the Pages deployment.
 
-Research thumbnails are cropped panels from the linked papers. Store new thumbnails in [assets/papers/](assets/papers/) and include the original figure and panel label in the image description.
+Research thumbnails are cropped panels from the linked papers or are labeled as related images. Store new thumbnails in [assets/papers/](assets/papers/) and include the original figure and panel label in the image description.
 
 For changes that need a new footer version, update `site_version` once in [_config.yml](_config.yml). GitHub Pages builds the site using Jekyll. The common header and footer are in [_layouts/default.html](_layouts/default.html), and shared styles and scripts are in [assets/](assets/).
