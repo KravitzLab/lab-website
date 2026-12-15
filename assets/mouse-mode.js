@@ -309,7 +309,7 @@
     }
   }
 
-  function feed(dt) {
+  function feed(dt, now) {
     const { max } = limits();
     for (const food of pellets) {
       food.x = clamp(food.x, 7, runway.clientWidth - 7);
@@ -370,8 +370,10 @@
       m.nibbling = Math.abs(distance) < 2;
       if (m.nibbling) {
         m.dir = m.feedingDirection;
-        if (isRoyal(m)) food.claimedBy = m;
-        food.eaters++;
+        if (now >= food.settleAt) {
+          if (isRoyal(m)) food.claimedBy = m;
+          food.eaters++;
+        }
       } else {
         m.dir = Math.sign(distance);
         m.x += m.dir * Math.min(Math.abs(distance), m.speed * dt);
@@ -395,17 +397,42 @@
     if (!pellets.length) resumeWandering();
   }
 
+  // Look for a clear spot beside the drop, or higher in a tightly packed pile.
+  function pelletLanding(origin) {
+    const spacing = 13;
+    const right = runway.clientWidth - 7;
+    const rows = Math.floor((runway.clientHeight - 20) / spacing) + 1;
+    let best = null;
+    for (let row = 0; row < rows; row++) {
+      const neighbors = pellets.filter((food) => food.row === row);
+      const candidates = [origin, 7, right];
+      for (const food of neighbors) candidates.push(food.x - spacing, food.x + spacing);
+      for (const x of candidates) {
+        if (x < 7 || x > right || neighbors.some((food) => Math.abs(food.x - x) < spacing)) continue;
+        const cost = Math.abs(x - origin) + row * spacing * 2;
+        if (!best || cost < best.cost) best = { x, row, cost };
+      }
+    }
+    return best;
+  }
+
   header.addEventListener('click', (event) => {
     if (!enabled || event.target.closest('a, button')) return;
     const firstPellet = pellets.length === 0;
     const bounds = runway.getBoundingClientRect();
-    const x = clamp(event.clientX - bounds.left, 7, runway.clientWidth - 7);
+    const origin = clamp(event.clientX - bounds.left, 7, runway.clientWidth - 7);
+    const landing = pelletLanding(origin);
+    if (!landing) return;
+    const { x, row } = landing;
     const el = document.createElement('span');
     el.className = 'mouse-pellet';
     el.style.left = x + 'px';
-    el.style.setProperty('--pellet-drop', Math.min(0, event.clientY - bounds.bottom + 14) + 'px');
+    el.style.bottom = (8 + row * 13) + 'px';
+    el.style.setProperty('--pellet-roll', (origin - x) + 'px');
+    el.style.setProperty('--pellet-lift', origin === x ? '0px' : '-12px');
+    el.style.setProperty('--pellet-drop', Math.min(-12, event.clientY - bounds.bottom + 14 + row * 13) + 'px');
     runway.append(el);
-    pellets.push({ el, x, remaining: 1 });
+    pellets.push({ el, x, row, remaining: 1, settleAt: performance.now() + 360 });
     if (!firstPellet) return;
     encounters = [];
     for (const m of mice) {
@@ -421,7 +448,7 @@
     const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
     last = now;
     if (pellets.length) {
-      feed(dt);
+      feed(dt, now);
       raf = requestAnimationFrame(tick);
       return;
     }

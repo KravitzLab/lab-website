@@ -254,10 +254,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mouse-pellet { animation: mouse-pellet-drop .22s ease-in both; }
+  .mouse-pellet { animation: mouse-pellet-drop .36s both; }
 }
 
 @keyframes mouse-pellet-drop {
-  from { transform: translateY(var(--pellet-drop)); }
-  to { transform: translateY(0); }
+  from { transform: translate(var(--pellet-roll), var(--pellet-drop)); animation-timing-function: ease-in; }
+  55% { transform: translate(var(--pellet-roll), var(--pellet-lift)); animation-timing-function: ease-out; }
+  to { transform: translate(0, 0); }
 }
