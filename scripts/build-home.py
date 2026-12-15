@@ -13,8 +13,6 @@ END = "<!-- End main sections -->"
 def embedded_section(slug):
     source = (ROOT / slug / "index.html").read_text(encoding="utf-8")
     content = source.split('<main id="main" class="wrap">', 1)[1].split("</main>", 1)[0].strip()
-    if slug == "publications":
-        content = content.replace('id="talks"', 'id="publication-talks"')
 
     # Keep one page heading and nest each section's own headings beneath it.
     content = re.sub(r"<(/?)h([1-5])(?=[\s>])", lambda m: f"<{m[1]}h{int(m[2]) + 1}", content)
