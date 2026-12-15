@@ -1,6 +1,6 @@
 <div class="page-title"><{{ page.title_tag }}{% if include.heading_id %} class="chapter-heading" id="{{ include.heading_id }}-title"{% endif %}>Open Source Tools</{{ page.title_tag }}></div>
 <nav class="jump-nav" aria-label="Tools sections">
-  <a href="#hardware">Hardware</a><a href="#open-source-tools">Tool papers</a><a href="#web-tools">Analysis tools</a>
+  <a href="#hardware">Hardware</a><a {% unless page.home %}id="open-source-tools" {% endunless %}href="{% if page.home %}#open-source-tools{% else %}../research/#open-source-tools{% endif %}">Tool papers</a><a href="#web-tools">Analysis tools</a>
 </nav>
 <section class="section" id="hardware">
   <{{ page.section_tag }}>Hardware</{{ page.section_tag }}>
@@ -35,27 +35,6 @@
     <article class="card" id="sippers"><{{ page.item_tag }}>Sippers</{{ page.item_tag }}><p>Automated drinking monitor.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6787345/">Sippers paper in eNeuro (2019)</a></p></article>
     <article class="card" id="rat"><{{ page.item_tag }}>RAT</{{ page.item_tag }}><p>Video tracking with real-time triggers.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7221356/">RAT paper in eNeuro (2020)</a></p></article>
   </div></section>
-<section class="section" id="open-source-tools">
-  <{{ page.section_tag }}>Tool papers</{{ page.section_tag }}>
-  <div class="research-paper-grid">
-    <article class="card research-paper">
-      <p class="paper-meta">Barrett et al. · bioRxiv · 2026 · Preprint</p>
-      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/42996039/">Tumbly: An Open-Source Home-Cage Device for Time-Restricted Feeding in Mice</a></{{ page.item_tag }}>
-    </article>
-    <article class="card research-paper">
-      <p class="paper-meta">Matikainen-Ankney et al. · eLife · 2021</p>
-      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/33779547/">An open-source device for measuring food intake and operant behavior in rodent home-cages</a></{{ page.item_tag }}>
-    </article>
-    <article class="card research-paper">
-      <p class="paper-meta">Krynitsky et al. · eNeuro · 2020</p>
-      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/32284342/">Rodent Arena Tracker (RAT): A Machine Vision Rodent Tracking Camera and Closed Loop Control System</a></{{ page.item_tag }}>
-    </article>
-    <article class="card research-paper">
-      <p class="paper-meta">Matikainen-Ankney et al. · eNeuro · 2019</p>
-      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/31235468/">Rodent Activity Detector (RAD), an Open Source Device for Measuring Activity in Rodent Home Cages</a></{{ page.item_tag }}>
-    </article>
-  </div>
-</section>
 <section class="section" id="web-tools">
   <{{ page.section_tag }}>Analysis tools</{{ page.section_tag }}>
   <div class="tool-grid browser-tool-grid">

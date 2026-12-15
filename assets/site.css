@@ -143,6 +143,13 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 .research-paper-grid {
   display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,38px); margin-top:27px;
 }
+.research-paper:has(.paper-thumb) {
+  display:grid;
+  grid-template-columns:minmax(64px,25%) minmax(0,1fr);
+  gap:clamp(10px,2vw,20px);
+  align-items:start;
+}
+.paper-thumb { width:100%; height:auto; background:white }
 .research-paper .paper-meta { margin:0 0 8px; color:var(--purple); font-size:.82rem; font-weight:670 }
 .research-paper :is(h3,h4) a { color:var(--ink) }
 .research-paper :is(h3,h4) a:hover { color:var(--purple) }

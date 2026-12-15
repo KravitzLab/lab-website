@@ -7,10 +7,9 @@
 | Update | File |
 | --- | --- |
 | Lab members and alumni | [_includes/people.html](_includes/people.html) |
-| Research themes and featured papers | [_includes/research.html](_includes/research.html) |
-| Publications | [_includes/publications.html](_includes/publications.html) |
+| Research themes, featured papers, tool papers, and bibliography link | [_includes/research.html](_includes/research.html) |
 | Talks, slides, and recordings | [_includes/talks.html](_includes/talks.html) |
-| Hardware, tool papers, and analysis apps | [_includes/tools.html](_includes/tools.html) |
+| Hardware and analysis apps | [_includes/tools.html](_includes/tools.html) |
 | FED3 tutorials and map | [fed3/index.html](fed3/index.html) |
 | Contact information | [_includes/contact.html](_includes/contact.html) |
 | Homepage opening text or lab photo | [index.html](index.html) |
@@ -23,5 +22,7 @@ Each section on the homepage shares its content with its standalone page. Edit t
 2. To add a person, paper, tool, or talk, copy a nearby entry from `<article` through `</article>`. Replace the text and links in the copy. For a photo, upload the image to [assets/](assets/) on the same branch and change the filename in the copied `src`. Keep the existing `{{ page.root }}assets/` prefix in shared sections.
 3. Click **Commit changes**, choose **Create a new branch for this commit and start a pull request**, and open the pull request. Use **Files changed** to review the edit before it is merged. If you lack write access, GitHub can create a fork for your pull request.
 4. After the merge, check the [live site](https://kravitzlab.github.io/lab-website/). If the change hasn't appeared yet, check [Actions](https://github.com/KravitzLab/lab-website/actions) for the Pages deployment.
+
+Research thumbnails are cropped panels from the linked papers. Store new thumbnails in [assets/papers/](assets/papers/) and include the original figure and panel label in the image description.
 
 For changes that need a new footer version, update `site_version` once in [_config.yml](_config.yml). GitHub Pages builds the site using Jekyll. The common header and footer are in [_layouts/default.html](_layouts/default.html), and shared styles and scripts are in [assets/](assets/).
