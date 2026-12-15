@@ -1,6 +1,7 @@
 // Ported from Kravitz Lab’s FEDViz mouse mode.
 (() => {
   const button = document.getElementById('mouseModeToggle');
+  const counter = document.getElementById('mousePelletCount');
   const template = document.getElementById('mousePatrol');
   const runway = template.parentElement;
   const header = button.closest('.site-header');
@@ -13,6 +14,8 @@
     encounters = [],
     groundCrown = null;
   const pellets = [];
+  let pelletsEaten = 0;
+  const isRoyal = (mouse) => Boolean(mouse.trueRoyal || mouse.crown);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const limits = () => ({
     max: Math.max(0, runway.clientWidth - 66),
@@ -291,16 +294,32 @@
       food.eaters = 0;
     }
 
-    for (const m of mice) {
+    // Let royal mice claim their meal before anyone else picks a pellet.
+    const feedingOrder = [...mice].sort((a, b) => Number(isRoyal(b)) - Number(isRoyal(a)));
+    for (const m of feedingOrder) {
       const center = m.x + 33;
-      let food = m.nibbling && pellets.includes(m.food) ? m.food : null;
-      if (!food) {
-        food = pellets.reduce((nearest, candidate) =>
-          Math.abs(candidate.x - center) < Math.abs(nearest.x - center)
-            ? candidate
-            : nearest,
-        );
+      const available = pellets.filter((food) => !food.claimedBy || food.claimedBy === m);
+      const nearest = (foods) => foods.reduce((closest, candidate) =>
+        Math.abs(candidate.x - center) < Math.abs(closest.x - center) ? candidate : closest,
+      );
+      if (!available.length) {
+        const claimed = nearest(pellets);
+        const side = center < claimed.x ? -1 : 1;
+        const target = clamp(claimed.x + side * 90 - 33, 0, max);
+        const distance = target - m.x;
+        const retreating = Math.abs(distance) > 2 && Math.sign(distance) === side;
+        if (retreating) {
+          m.dir = side;
+          m.x += side * Math.min(Math.abs(distance), m.speed * dt);
+        }
+        m.food = null;
+        m.nibbling = false;
+        m.el.classList.remove('sniffing');
+        m.el.classList.toggle('walking', retreating);
+        draw(m);
+        continue;
       }
+      const food = m.nibbling && available.includes(m.food) ? m.food : nearest(available);
       if (food !== m.food) {
         m.food = food;
         m.speed = walkingSpeed();
@@ -313,6 +332,7 @@
       m.nibbling = Math.abs(distance) < 2;
       if (m.nibbling) {
         m.dir = m.feedingDirection;
+        if (isRoyal(m)) food.claimedBy = m;
         food.eaters++;
       } else {
         m.dir = Math.sign(distance);
@@ -330,6 +350,7 @@
       if (food.remaining === 0) {
         food.el.remove();
         pellets.splice(i, 1);
+        counter.value = String(++pelletsEaten);
       }
     }
     if (!pellets.length) resumeWandering();
@@ -454,6 +475,9 @@
     encounters = [];
     enabled = on;
     runway.hidden = !on;
+    counter.hidden = !on;
+    pelletsEaten = 0;
+    counter.value = '0';
     button.setAttribute('aria-pressed', String(on));
     button.title = on ? 'Turn off mouse mode' : 'Turn on mouse mode';
     button.setAttribute('aria-label', button.title);

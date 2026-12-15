@@ -27,6 +27,13 @@
   border-color: var(--purple);
   background: var(--lilac);
 }
+#mousePelletCount {
+  color: var(--muted);
+  flex: none;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  margin-inline-start: -.35rem;
+}
 .mouse-runway {
   position: absolute;
   inset: auto 0 0;
