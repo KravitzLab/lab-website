@@ -1,5 +1,6 @@
 """Refresh the continuous homepage from the standalone section pages."""
 
+import argparse
 from pathlib import Path
 import re
 from textwrap import indent
@@ -28,13 +29,37 @@ def embedded_section(slug):
     )
 
 
-homepage = ROOT / "index.html"
-source = homepage.read_text(encoding="utf-8")
-before, rest = source.split(START, 1)
-_, after = rest.split(END, 1)
-chapters = "\n\n".join(embedded_section(slug) for slug in SECTIONS)
-result = f"{before}{START}\n{chapters}\n{END}{after}"
-ids = re.findall(r'\sid="([^"]+)"', result)
-if len(ids) != len(set(ids)):
-    raise ValueError("The continuous homepage would contain duplicate section IDs.")
-homepage.write_text(result, encoding="utf-8")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", help="Update all page footers, e.g. 1.2.7")
+    args = parser.parse_args()
+    if args.version is not None and not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", args.version):
+        parser.error("--version must use major.minor.patch format")
+
+    homepage = ROOT / "index.html"
+    source = homepage.read_text(encoding="utf-8")
+    before, rest = source.split(START, 1)
+    _, after = rest.split(END, 1)
+    chapters = "\n\n".join(embedded_section(slug) for slug in SECTIONS)
+    result = f"{before}{START}\n{chapters}\n{END}{after}"
+    ids = re.findall(r'\sid="([^"]+)"', result)
+    if len(ids) != len(set(ids)):
+        raise ValueError("The continuous homepage would contain duplicate section IDs.")
+
+    pages = {homepage: result}
+    if args.version is not None:
+        footer = r'<span class="site-version">v[0-9]+\.[0-9]+\.[0-9]+</span>'
+        for page in ROOT.glob("*/index.html"):
+            pages[page] = page.read_text(encoding="utf-8")
+        for page, content in pages.items():
+            pages[page], count = re.subn(
+                footer, f'<span class="site-version">v{args.version}</span>', content
+            )
+            if count != 1:
+                raise ValueError(f"Expected one version label in {page.relative_to(ROOT)}.")
+    for page, content in pages.items():
+        page.write_text(content, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

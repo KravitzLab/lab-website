@@ -1,24 +1,33 @@
 # Kravitz Lab website
 
-Static website ready for GitHub Pages. Page content lives in each route’s index.html. Shared styling and original lab photography are in assets/. There is no build command.
+[View the website](https://kravitzlab.github.io/lab-website/)
 
-## Preview locally
+## Where to edit
 
-From the directory that contains lab-website, run `python3 -m http.server 8000` and open http://localhost:8000/lab-website/.
+| To update | Open |
+| --- | --- |
+| Lab members and alumni | [people/index.html](people/index.html) |
+| Research themes and featured papers | [research/index.html](research/index.html) |
+| Publications | [publications/index.html](publications/index.html) |
+| Talk titles, thumbnails, and links | [talks/index.html](talks/index.html) |
+| Hardware, tool papers, and analysis apps | [tools/index.html](tools/index.html) |
+| FED3 tutorials and map | [fed3/index.html](fed3/index.html) |
+| Contact information | [contact/index.html](contact/index.html) |
+| Homepage opening text or lab photo | [index.html](index.html), above the generated sections |
 
-## Publish on GitHub Pages
+## Make an edit
 
-1. Create a public repository named lab-website under the KravitzLab account.
-2. Commit the contents of this folder, including .nojekyll, to the repository root on main.
-3. In Settings → Pages, choose **Deploy from a branch**, then **main** and **/ (root)**. The project preview will be at https://kravitzlab.github.io/lab-website/.
-4. Review the preview before connecting the domain. Verify the domain in GitHub, set it on this project’s Pages settings, and follow [GitHub’s custom-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Preserve existing email DNS records.
+1. Clone this repository using **Code → Open with GitHub Desktop**. You only need to clone it once. For later edits, pull the latest changes and create a branch from `main`.
+2. Open the file listed above in a text editor. Search for the text you want to change. To add a lab member, talk, or tool, copy an existing block from `<article` through `</article>` and replace its text and links. For a new photo, save it under [assets/](assets/) and update the image's `src` to `../assets/your-photo.webp`.
+3. In a terminal opened in the repository folder, run the command below with the next version number. It copies the section edits into the scrolling homepage and updates all footers. The homepage text between the generated section comments is rebuilt from the files above.
 
-The site uses relative internal links for the GitHub project preview and for deployment at the root of kravitzlab.com. Existing public paths include /people/, /research/, /publications/, /talks/, /techniques/, /fed3/, /open-source-hardware/, /submit-custom-fed3-code/, and /contact/. The primary Tools page is /tools/. The contact page uses the public WashU email address. The FED3 community submission page still points to the lab’s original submission form.
+   ```sh
+   python3 scripts/build-home.py --version 1.2.7
+   ```
 
-## Site version
+   Use `python` instead of `python3` if that's how Python 3 is installed on your computer. The script uses the Python standard library.
 
-For each published website update, bump the `site-version` footer label in all page HTML files in the same commit as the change.
+4. To preview, run `python3 -m http.server 8000` from the same folder and open [localhost:8000](http://localhost:8000/). Check both the homepage and the section you edited. Press **Ctrl+C** in the terminal when you're done.
+5. In GitHub Desktop, commit your changes, push the branch, and open a pull request. After the pull request is merged into `main`, GitHub Pages publishes it automatically. Check the footer version on the [published site](https://kravitzlab.github.io/lab-website/).
 
-## Continuous homepage
-
-Edit the standalone section pages first, then run `python3 scripts/build-home.py` from the repository root to refresh their copies on the homepage. The existing section URLs can still be shared directly.
+Shared site styles and scripts live in [assets/](assets/). The older FED3, hardware, techniques, and code-submission URLs still have their own pages.
