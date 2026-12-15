@@ -197,7 +197,7 @@ html {
   transform-origin:left;
 }
 .site-header nav a[aria-current] { text-decoration-thickness:2px }
-.hero h1 span { display:block; color:var(--purple) }
+.hero h1 span { color:var(--purple) }
 .hero .lede { margin-top:.75rem; font-size:clamp(.94rem,1.3vw,1.05rem); max-width:56ch; line-height:1.45 }
 .hero .actions { margin-top:16px }
 .jump-nav {

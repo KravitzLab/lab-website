@@ -1,6 +1,5 @@
 (() => {
   const preferenceKey = 'kravitz-lab-theme';
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const root = document.documentElement;
   let preference = null;
   let toggle;
@@ -13,7 +12,7 @@
   }
 
   function applyTheme() {
-    const theme = preference ?? (systemTheme.matches ? 'dark' : 'light');
+    const theme = preference ?? 'dark';
     root.dataset.theme = theme;
     if (toggle) {
       const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
@@ -23,7 +22,6 @@
   }
 
   applyTheme();
-  systemTheme.addEventListener('change', applyTheme);
 
   document.addEventListener('DOMContentLoaded', () => {
     toggle = document.querySelector('.theme-toggle');

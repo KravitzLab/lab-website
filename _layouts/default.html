@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | escape }}</title>
   <meta name="description" content="{{ page.description | escape }}">
-  <script src="{{ page.root }}assets/theme.js"></script>
+  <script src="{{ page.root }}assets/theme.js?v={{ site.site_version }}"></script>
   <script src="{{ page.root }}assets/site.js" defer></script>
-  <link rel="stylesheet" href="{{ page.root }}assets/site.css">
+  <link rel="stylesheet" href="{{ page.root }}assets/site.css?v={{ site.site_version }}">
   <link rel="icon" href="{{ page.root }}assets/favicon.png">
   {% if page.home %}
   <script src="{{ page.root }}assets/mouse-mode.js?v={{ site.site_version }}" defer></script>
