@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research | Kravitz Lab</title>
-  <meta name="description" content="Feeding, decision-making, and dopamine research in the Kravitz Lab.">
+  <meta name="description" content="Research on feeding circuits, food choices and obesity, and open-source tools for behavioral research.">
   <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" href="../assets/favicon.png">
@@ -19,41 +19,120 @@
       </button>
       <a class="brand" href="../" aria-label="Kravitz Lab home"><img src="../assets/lab-logo.png" alt="" width="403" height="114"></a>
     </div>
-    <nav aria-label="Main navigation"><ul><li><a href="../research/" aria-current=page>Research</a></li><li><a href="../people/">People</a></li><li><a href="../publications/">Publications</a></li><li><a href="../talks/">Talks</a></li><li><a href="../tools/">Tools</a></li><li><a href="../contact/">Join &amp; Contact</a></li></ul></nav>
+    <nav aria-label="Main navigation"><ul><li><a href="../research/" aria-current=page>Research</a></li><li><a href="../people/">People</a></li><li><a href="../publications/">Publications</a></li><li><a href="../talks/">Talks</a></li><li><a href="../tools/">Tools</a></li><li><a href="../contact/">Contact</a></li></ul></nav>
   </div>
 </header>
 <main id="main" class="wrap">
-<div class="page-title"><h1>Research</h1></div>
-<section class="section research-story" id="circuits">
-  <div>
-    <h2>Which brain circuits drive eating beyond hunger?</h2>
-    <p>We study the striatum and ventral pallidum, two parts of the basal ganglia involved in reward and action. We record and manipulate these circuits in mice to see how they influence eating and how diet changes their activity.</p>
-    <p><a href="https://pubmed.ncbi.nlm.nih.gov/42395477/">Ventral pallidum and hedonic feeding (preprint)</a></p>
+<div class="page-title research-title">
+  <h1>Research</h1>
+  <p class="lede">We study why mice seek and eat food, how diet and obesity change those behaviors, and how to measure them in the home cage.</p>
+  <div class="actions">
+    <a href="#circuits">Brain circuits</a>
+    <a href="#food-access">Food choices and obesity</a>
+    <a href="#open-source-tools">Open-source tools</a>
   </div>
-  <img class="editorial-image circuit-image" src="../assets/feeding-circuits.webp" width="325" height="251" alt="Illustration of interconnected brain regions above a mouse">
-</section>
-<section class="section research-story" id="food-access">
-  <div>
-    <h2>What happens when mice have to work for food?</h2>
-    <p>We built the TumbleFeeder to control access to high-fat food in a mouse’s home cage. In one experiment, requiring a single nose poke reduced how much the mice ate and nearly prevented weight gain.</p>
-    <p><a href="https://pubmed.ncbi.nlm.nih.gov/40541188/">Barrett, Pan, et al., Current Biology (2025)</a></p>
+</div>
+<section class="section" id="circuits">
+  <div class="research-story">
+    <div>
+      <h2>Brain circuits that drive eating</h2>
+      <p>We study the striatum and ventral pallidum, two parts of the basal ganglia that help turn motivation into action. We record neural activity as mice approach and eat food, then manipulate specific cell types to see which ones change food seeking or intake.</p>
+      <p>We also study how obesity changes dopamine signaling and movement.</p>
+    </div>
+    <figure>
+      <img class="editorial-image circuit-image" src="../assets/feeding-circuits.webp" width="325" height="251" alt="Illustration of interconnected brain regions above a mouse" loading="lazy">
+    </figure>
   </div>
-  <figure>
-    <img class="editorial-image equipment-image" src="../assets/tumblefeeder-in-cage.webp" width="523" height="477" alt="Top and side views of a TumbleFeeder fitted in a mouse cage" loading="lazy">
-    <figcaption>TumbleFeeder in a home cage</figcaption>
-  </figure>
+  <div class="research-paper-grid">
+    <article class="card research-paper">
+      <p class="paper-meta">Wang et al. · bioRxiv · 2026 · Preprint</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/42395477/">Ventral pallidal GABAergic neurons control hedonic feeding and obesity</a></h3>
+      <p>Stimulating a population of ventral pallidum neurons increased intake of palatable foods and liquids in mice.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Matikainen-Ankney et al. · Biological Psychiatry · 2023</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/36494220/">Nucleus Accumbens D1 Receptor-Expressing Spiny Projection Neurons Control Food Motivation and Obesity</a></h3>
+      <p>Blocking output from D1 neurons in the nucleus accumbens reduced work for food and attenuated diet-induced weight gain in mice.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">London et al. · Journal of Neuroscience · 2018</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/29523623/">Coordinated Ramping of Dorsal Striatal Pathways preceding Food Approach and Consumption</a></h3>
+      <p>Calcium signals in both dorsal striatal pathways rose before mice approached food and fell when they ate.</p>
+    </article>
+    <article class="card research-paper" id="dopamine">
+      <p class="paper-meta">Friend et al. · Cell Metabolism · 2017</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/28041956/">Basal Ganglia Dysfunction Contributes to Physical Inactivity in Obesity</a></h3>
+      <p>Reduced striatal D2 receptor signaling contributed to lower physical activity in mice with obesity.</p>
+    </article>
+  </div>
 </section>
-<section class="section" id="dopamine">
-  <h2>Dopamine and behavior</h2>
-  <p class="text-column">We study dopamine’s role in motivation and movement, including how changes in dopamine signaling might contribute to lower activity in obesity.</p>
-  <p><a href="https://pubmed.ncbi.nlm.nih.gov/28041956/">Friend et al., Cell Metabolism (2017)</a></p>
+<section class="section" id="food-access">
+  <div class="research-story">
+    <div>
+      <h2>Food choices, effort, and obesity</h2>
+      <p>We change when food is available, how much work it takes to get it, and how reliably choices pay off. Tracking individual meals and choices in the home cage lets us see changes that a daily intake total can miss.</p>
+    </div>
+    <figure>
+      <img class="editorial-image equipment-image" src="../assets/tumblefeeder-in-cage.webp" width="523" height="477" alt="Top and side views of a TumbleFeeder fitted in a mouse cage" loading="lazy">
+      <figcaption>TumbleFeeder in a home cage</figcaption>
+    </figure>
+  </div>
+  <div class="research-paper-grid">
+    <article class="card research-paper">
+      <p class="paper-meta">Murrell et al. · bioRxiv · 2026 · Preprint</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/41993384/">Sex differences in exploration-exploitation strategies during home-cage decision making</a></h3>
+      <p>In home-cage foraging tasks, males were modestly more likely than females to repeat a rewarded choice.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Barrett et al. · Current Biology · 2025</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/40541188/">A simple action reduces high-fat diet intake and obesity in mice</a></h3>
+      <p>Requiring one nose poke for access to high-fat food reduced intake and nearly prevented weight gain in mice.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Matikainen-Ankney et al. · Obesity · 2020</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/32133782/">Weight Loss After Obesity is Associated with Increased Food Motivation and Faster Weight Regain in Mice</a></h3>
+      <p>After losing weight, mice with prior obesity worked harder for sweetened pellets and regained weight faster when returned to a high-fat diet.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Licholai et al. · Obesity · 2018</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/29707908/">Why Do Mice Overeat High-Fat Diets? How High-Fat Diet Alters the Regulation of Daily Caloric Intake in Mice</a></h3>
+      <p>Mice ate more calories when high-fat food was freely available, including during hours when they typically ate little.</p>
+    </article>
+  </div>
 </section>
-<section class="section" id="methods">
-  <h2>Methods</h2>
-  <div class="card-grid">
-    <article class="card"><h3>Neural recordings</h3><p>Fiber photometry, one-photon calcium imaging, and in vivo electrophysiology in freely moving mice.</p></article>
-    <article class="card"><h3>Optogenetics</h3><p>We manipulate neural activity during feeding and track how behavior changes.</p></article>
-    <article class="card"><h3>Home-cage monitoring</h3><p>FED logs feeding and nose pokes. RAD records movement in the home cage.</p><p><a href="../tools/">Hardware and software</a></p></article>
+<section class="section" id="open-source-tools">
+  <div class="research-story">
+    <div>
+      <h2>Open-source tools for behavioral research</h2>
+      <p>We build and share hardware and software for measuring behavior in the home cage. Our devices dispense food, control when it is available, and track where and when mice move. We release designs and code so other labs can build the devices and adapt them to their experiments.</p>
+      <p id="methods"><a href="../tools/">Browse the lab’s hardware and web tools</a></p>
+    </div>
+    <figure>
+      <img class="editorial-image" src="../assets/fed3-in-cage.webp" width="1080" height="608" alt="A mouse using a FED3 device in its home cage" loading="lazy">
+      <figcaption>FED3 in use</figcaption>
+    </figure>
+  </div>
+  <div class="research-paper-grid">
+    <article class="card research-paper">
+      <p class="paper-meta">Barrett et al. · bioRxiv · 2026 · Preprint</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/42996039/">Tumbly: An Open-Source Home-Cage Device for Time-Restricted Feeding in Mice</a></h3>
+      <p>Tumbly opens and closes access to food on a schedule for time-restricted feeding studies.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Matikainen-Ankney et al. · eLife · 2021</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/33779547/">An open-source device for measuring food intake and operant behavior in rodent home-cages</a></h3>
+      <p>FED3 dispenses pellets and records food intake and nose pokes during home-cage tasks.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Krynitsky et al. · eNeuro · 2020</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/32284342/">Rodent Arena Tracker (RAT): A Machine Vision Rodent Tracking Camera and Closed Loop Control System</a></h3>
+      <p>RAT tracks a mouse’s position in real time and can trigger other equipment based on where it moves.</p>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Matikainen-Ankney et al. · eNeuro · 2019</p>
+      <h3><a href="https://pubmed.ncbi.nlm.nih.gov/31235468/">Rodent Activity Detector (RAD), an Open Source Device for Measuring Activity in Rodent Home Cages</a></h3>
+      <p>RAD uses a passive infrared sensor to log movement over days or weeks in the home cage.</p>
+    </article>
   </div>
 </section>
 </main>

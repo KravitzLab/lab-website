@@ -138,3 +138,16 @@ figure figcaption { color:var(--muted); font-size:.86rem; margin-top:7px }
 @media (min-width:1050px) {
   .browser-tool-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
+
+.research-title .actions { gap:12px 24px }
+.research-paper-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:27px;
+}
+.research-paper .paper-meta { margin:0 0 8px; font-size:.85rem }
+.research-paper h3 a { color:var(--ink) }
+.research-paper h3 a:hover { color:var(--purple) }
+@media (max-width:650px) {
+  .research-paper-grid { grid-template-columns:1fr }
+}
+
+.talk-card img { aspect-ratio:16/9; background:#18151d }
