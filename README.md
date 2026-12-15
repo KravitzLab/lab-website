@@ -18,3 +18,7 @@ The site uses relative internal links for the GitHub project preview and for dep
 ## Site version
 
 For each published website update, bump the `site-version` footer label in all page HTML files in the same commit as the change.
+
+## Continuous homepage
+
+Edit the standalone section pages first, then run `python3 scripts/build-home.py` from the repository root to refresh their copies on the homepage. The existing section URLs can still be shared directly.

@@ -1,10 +1,13 @@
 const header = document.querySelector('.site-header');
 const mainNav = header?.querySelector('nav');
 const compactHeader = window.matchMedia('(max-width:650px)');
-const jumpLinks = Array.from(document.querySelectorAll('.jump-nav a'), link => ({
-  link,
-  section: document.getElementById(link.hash.slice(1)),
-})).filter(item => item.section);
+const navGroups = Array.from(document.querySelectorAll('.site-header nav, .jump-nav'), nav => ({
+  nav,
+  items: Array.from(nav.querySelectorAll('a[href^="#"]'), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1)),
+  })).filter(item => item.section),
+})).filter(group => group.items.length);
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let frame = 0;
 
@@ -15,12 +18,24 @@ function paintScroll() {
     const progress = remainingHeight > 0 ? Math.min(1, window.scrollY / remainingHeight) : 0;
     header.style.setProperty('--scroll-progress', progress);
   }
-  if (jumpLinks.length) {
-    const threshold = (header?.getBoundingClientRect().bottom ?? 0) + 110;
-    const current = jumpLinks.findLast(({ section }) => section.getBoundingClientRect().top <= threshold);
-    for (const item of jumpLinks) {
-      if (item === current) item.link.setAttribute('aria-current', 'location');
-      else item.link.removeAttribute('aria-current');
+  const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+  for (const group of navGroups) {
+    const { nav, items } = group;
+    const threshold = headerBottom + 110;
+    const atBottom = window.scrollY > 0 && remainingHeight - window.scrollY < 3;
+    const current = atBottom && nav === mainNav
+      ? items.at(-1)
+      : items.findLast(({ section }) => section.getBoundingClientRect().top <= threshold);
+    if (current === group.current) continue;
+    group.current?.link.removeAttribute('aria-current');
+    group.current = current;
+    if (!current) continue;
+    current.link.setAttribute('aria-current', 'location');
+    if (nav === mainNav && nav.scrollWidth > nav.clientWidth) {
+      const link = current.link.getBoundingClientRect();
+      const strip = nav.getBoundingClientRect();
+      if (link.left < strip.left) nav.scrollLeft += link.left - strip.left - 3;
+      if (link.right > strip.right) nav.scrollLeft += link.right - strip.right + 3;
     }
   }
 }
