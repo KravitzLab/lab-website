@@ -4,25 +4,30 @@
 </nav>
 <section class="section" id="hardware">
   <{{ page.section_tag }}>Hardware</{{ page.section_tag }}>
-<div class="feature" id="fed">
-  <div><{{ page.item_tag }}>Feeding Experimentation Device</{{ page.item_tag }}><p>Dispenses pellets and logs nose pokes.</p>
-  <div class="actions">
-    <a class="button secondary" href="https://github.com/KravitzLabDevices/FED3_library">FED3 on GitHub</a>
-    <a href="https://open-ephys.org/fed3/oeps-7511">Buy a FED3 (OEPS)</a>
-    <a href="https://groups.google.com/g/fedforum/">FED forum</a>
-    <a href="{{ page.root }}fed3/">FED3 tutorials</a>
-    <a href="{{ page.root }}fed3/#fed3-map">FED3 map</a>
-  </div></div>
-  <div class="parallax-frame">
-    <img src="{{ page.root }}assets/fed3-in-cage.webp" alt="A mouse using a FED3 in its home cage" width="1080" height="608">
-  </div>
-</div>
-  <div class="tool-grid">
-    <article class="card"><{{ page.item_tag }}>FED3</{{ page.item_tag }}><p>Food intake and operant tasks.</p><div class="actions"><a href="https://github.com/KravitzLabDevices/FED3_library/wiki">Setup and programming</a></div></article>
-    <article class="card"><{{ page.item_tag }}>FED4</{{ page.item_tag }}><p>In development.</p><div class="actions"><a href="https://github.com/KravitzLabDevices/FED4">FED4 documentation and examples</a></div></article>
-  </div>
+  <article class="feature" id="fed">
+    <div>
+      <{{ page.item_tag }}>FED3 (Feeding Experimentation Device version 3)</{{ page.item_tag }}>
+      <p>Dispenses food pellets and logs nose pokes to measure food intake and operant behavior.</p>
+      <div class="actions">
+        <a class="button secondary" href="https://github.com/KravitzLabDevices/FED3_library">FED3 on GitHub</a>
+        <a href="https://github.com/KravitzLabDevices/FED3_library/wiki">Setup and programming</a>
+        <a href="https://open-ephys.org/fed3/oeps-7511">Buy a FED3 (OEPS)</a>
+        <a href="https://groups.google.com/g/fedforum/">FED forum</a>
+        <a href="https://www.youtube.com/playlist?list=PLlCyvsXG4qubiAl2lny2o3Rz_I5fV7CUY">FED3 tutorials</a>
+        <a href="{{ page.root }}fed3/#fed3-map">Where is FED3 being used?</a>
+      </div>
+    </div>
+    <div class="parallax-frame">
+      <img src="{{ page.root }}assets/fed3-in-cage.webp" alt="A mouse using a FED3 in its home cage" width="1080" height="608">
+    </div>
+  </article>
+  <article class="card">
+    <{{ page.item_tag }}>FED4</{{ page.item_tag }}>
+    <p>In development.</p>
+    <div class="actions"><a href="https://github.com/KravitzLabDevices/FED4">FED4 documentation and examples</a></div>
+  </article>
   <div class="research-story hardware-spotlight">
-    <div><{{ page.item_tag }}>TumbleFeeder</{{ page.item_tag }}><p>Controls access to high-fat food.</p><p><a href="https://github.com/KravitzLabDevices/TumbleFeeder/">TumbleFeeder files and code</a></p></div>
+    <div><{{ page.item_tag }}>TumbleFeeder</{{ page.item_tag }}><p>Controls access to any food in the homecage</p><p><a href="https://github.com/KravitzLabDevices/TumbleFeeder/">TumbleFeeder files and code</a></p></div>
     <img class="editorial-image equipment-image" src="{{ page.root }}assets/tumblefeeder-in-cage.webp" width="523" height="477" alt="TumbleFeeder fitted in a mouse cage" loading="lazy">
   </div>
   <div class="card-grid">

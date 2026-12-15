@@ -30,6 +30,7 @@ h1,h2,h3,h4 { text-wrap:balance; overflow-wrap:break-word }
 h1,.chapter-heading {
   font-size:var(--title-size); font-weight:780; line-height:1; letter-spacing:-.055em;
 }
+.page-title > h1,.chapter-heading { font-size:clamp(2.2rem,5vw,4.5rem) }
 h2:not(.chapter-heading),.site-chapter h3 {
   font-size:var(--section-size); font-weight:750; line-height:1.09; letter-spacing:-.04em;
 }
@@ -233,4 +234,4 @@ main:not(:has(.section)) { padding-bottom:36px }
   }
 }
 
-#hardware > :is(.feature, .tool-grid) { margin-bottom:24px }
+#hardware > :is(.feature, .card) { margin-bottom:24px }
