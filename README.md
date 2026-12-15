@@ -14,3 +14,7 @@ From the directory that contains lab-website, run `python3 -m http.server 8000` 
 4. Review the preview before connecting the domain. Verify the domain in GitHub, set it on this project’s Pages settings, and follow [GitHub’s custom-domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Preserve existing email DNS records.
 
 The site uses relative internal links for the GitHub project preview and for deployment at the root of kravitzlab.com. Existing public paths include /people/, /research/, /publications/, /talks/, /techniques/, /fed3/, /open-source-hardware/, /submit-custom-fed3-code/, and /contact/. The primary Tools page is /tools/. The contact page uses the public WashU email address. The FED3 community submission page still points to the lab’s original submission form.
+
+## Site version
+
+For each published website update, bump the `site-version` footer label in all page HTML files in the same commit as the change.
