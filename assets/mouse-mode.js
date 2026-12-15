@@ -8,6 +8,9 @@
   const runway = template.parentElement;
   const header = button.closest('.site-header');
   const logo = header.querySelector('.brand');
+  const headerLinks = Array.from(header.querySelectorAll('a[href]'),
+    (link) => [link, link.getAttribute('href')],
+  );
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let enabled = false,
     raf = 0,
@@ -417,7 +420,7 @@
   }
 
   header.addEventListener('click', (event) => {
-    if (!enabled || event.target.closest('a, button')) return;
+    if (!enabled || event.target.closest('button') || event.detail === 0) return;
     const firstPellet = pellets.length === 0;
     const bounds = runway.getBoundingClientRect();
     const origin = clamp(event.clientX - bounds.left, 7, runway.clientWidth - 7);
@@ -539,6 +542,17 @@
     mice = [];
     encounters = [];
     enabled = on;
+    for (const [link, href] of headerLinks) {
+      if (on) {
+        link.removeAttribute('href');
+        link.setAttribute('role', 'link');
+        link.setAttribute('aria-disabled', 'true');
+      } else {
+        link.setAttribute('href', href);
+        link.removeAttribute('role');
+        link.removeAttribute('aria-disabled');
+      }
+    }
     runway.hidden = !on;
     counter.hidden = !on;
     high.hidden = !on;
