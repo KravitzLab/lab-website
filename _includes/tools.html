@@ -1,0 +1,82 @@
+<div class="page-title"><{{ page.title_tag }}{% if include.heading_id %} class="chapter-heading" id="{{ include.heading_id }}-title"{% endif %}>Open Source Tools</{{ page.title_tag }}></div>
+<nav class="jump-nav" aria-label="Tools sections">
+  <a href="#hardware">Hardware</a><a href="#open-source-tools">Tool papers</a><a href="#web-tools">Analysis tools</a>
+</nav>
+<section class="section" id="hardware">
+  <{{ page.section_tag }}>Hardware</{{ page.section_tag }}>
+<div class="feature" id="fed">
+  <div><{{ page.item_tag }}>Feeding Experimentation Device</{{ page.item_tag }}><p>Dispenses pellets and logs nose pokes.</p>
+  <div class="actions">
+    <a class="button secondary" href="https://github.com/KravitzLabDevices/FED3_library">FED3 on GitHub</a>
+    <a href="https://open-ephys.org/fed3/oeps-7511">Buy a FED3 (OEPS)</a>
+    <a href="https://groups.google.com/g/fedforum/">FED forum</a>
+    <a href="{{ page.root }}fed3/">FED3 tutorials</a>
+    <a href="{{ page.root }}fed3/#fed3-map">FED3 map</a>
+  </div></div>
+  <div class="parallax-frame">
+    <img src="{{ page.root }}assets/fed3-in-cage.webp" alt="A mouse using a FED3 in its home cage" width="1080" height="608">
+  </div>
+</div>
+  <div class="tool-grid">
+    <article class="card"><{{ page.item_tag }}>FED3</{{ page.item_tag }}><p>Food intake and operant tasks.</p><div class="actions"><a href="https://github.com/KravitzLabDevices/FED3_library/wiki">Setup and programming</a></div></article>
+    <article class="card"><{{ page.item_tag }}>FED4</{{ page.item_tag }}><p>In development.</p><div class="actions"><a href="https://github.com/KravitzLabDevices/FED4">FED4 documentation and examples</a></div></article>
+  </div>
+  <div class="research-story hardware-spotlight">
+    <div><{{ page.item_tag }}>TumbleFeeder</{{ page.item_tag }}><p>Controls access to high-fat food.</p><p><a href="https://github.com/KravitzLabDevices/TumbleFeeder/">TumbleFeeder files and code</a></p></div>
+    <img class="editorial-image equipment-image" src="{{ page.root }}assets/tumblefeeder-in-cage.webp" width="523" height="477" alt="TumbleFeeder fitted in a mouse cage" loading="lazy">
+  </div>
+  <div class="card-grid">
+    <article class="card" id="rad"><{{ page.item_tag }}>RAD</{{ page.item_tag }}><p>Infrared home-cage activity sensor.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6620392/">RAD paper in eNeuro (2019)</a></p></article>
+    <article class="card" id="sippers"><{{ page.item_tag }}>Sippers</{{ page.item_tag }}><p>Automated drinking monitor.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6787345/">Sippers paper in eNeuro (2019)</a></p></article>
+    <article class="card" id="rat"><{{ page.item_tag }}>RAT</{{ page.item_tag }}><p>Video tracking with real-time triggers.</p><p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7221356/">RAT paper in eNeuro (2020)</a></p></article>
+  </div></section>
+<section class="section" id="open-source-tools">
+  <{{ page.section_tag }}>Tool papers</{{ page.section_tag }}>
+  <div class="research-paper-grid">
+    <article class="card research-paper">
+      <p class="paper-meta">Barrett et al. · bioRxiv · 2026 · Preprint</p>
+      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/42996039/">Tumbly: An Open-Source Home-Cage Device for Time-Restricted Feeding in Mice</a></{{ page.item_tag }}>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Matikainen-Ankney et al. · eLife · 2021</p>
+      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/33779547/">An open-source device for measuring food intake and operant behavior in rodent home-cages</a></{{ page.item_tag }}>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Krynitsky et al. · eNeuro · 2020</p>
+      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/32284342/">Rodent Arena Tracker (RAT): A Machine Vision Rodent Tracking Camera and Closed Loop Control System</a></{{ page.item_tag }}>
+    </article>
+    <article class="card research-paper">
+      <p class="paper-meta">Matikainen-Ankney et al. · eNeuro · 2019</p>
+      <{{ page.item_tag }}><a href="https://pubmed.ncbi.nlm.nih.gov/31235468/">Rodent Activity Detector (RAD), an Open Source Device for Measuring Activity in Rodent Home Cages</a></{{ page.item_tag }}>
+    </article>
+  </div>
+</section>
+<section class="section" id="web-tools">
+  <{{ page.section_tag }}>Analysis tools</{{ page.section_tag }}>
+  <div class="tool-grid browser-tool-grid">
+    <article class="card tool-card">
+      <img src="{{ page.root }}assets/fedviz-screenshot.webp" alt="FED recording quality-control plots in FEDViz" width="1200" height="750" loading="lazy">
+      <div class="tool-card-body">
+        <{{ page.item_tag }}>FEDViz</{{ page.item_tag }}>
+        <p>Compare meals, daily rhythms, and task performance. Inspired by Tom Earnest’s FED3_Viz.</p>
+        <a class="button" href="https://kravitzlab.github.io/FEDViz/">Launch FEDViz</a>
+      </div>
+    </article>
+    <article class="card tool-card">
+      <img src="{{ page.root }}assets/fpviz-screenshot.webp" alt="A sample fiber photometry trace after preprocessing in FPViz" width="1200" height="750" loading="lazy">
+      <div class="tool-card-body">
+        <{{ page.item_tag }}>FPViz</{{ page.item_tag }}>
+        <p>Review photometry traces and align them to behavioral events.</p>
+        <a class="button" href="https://kravitzlab.github.io/FPViz/">Launch FPViz</a>
+      </div>
+    </article>
+    <article class="card tool-card">
+      <img src="{{ page.root }}assets/vpviz-screenshot.webp" alt="Ventral pallidum cell clusters in the VPViz dataset browser" width="1200" height="750" loading="lazy">
+      <div class="tool-card-body">
+        <{{ page.item_tag }}>VPViz</{{ page.item_tag }}>
+        <p>Compare ventral pallidum gene expression across cell types and species.</p>
+        <a class="button" href="https://kravitzlab.github.io/VPViz/">Launch VPViz</a>
+      </div>
+    </article>
+  </div>
+</section>

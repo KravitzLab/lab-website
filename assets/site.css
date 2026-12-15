@@ -173,7 +173,6 @@ html {
 .site-header nav a[aria-current] { text-decoration-thickness:2px }
 .hero h1 span { color:var(--purple) }
 .hero .lede { margin-top:1.35rem; max-width:37ch }
-.feature + .section { margin-top:34px }
 .jump-nav {
   position:sticky;
   top:calc(var(--header-height) + 10px);

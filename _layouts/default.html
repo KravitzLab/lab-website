@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <script src="{{ page.root }}assets/theme.js"></script>
+  <script src="{{ page.root }}assets/site.js" defer></script>
+  <link rel="stylesheet" href="{{ page.root }}assets/site.css">
+  <link rel="icon" href="{{ page.root }}assets/favicon.png">
+  {% if page.home %}
+  <script src="{{ page.root }}assets/mouse-mode.js" defer></script>
+  <link rel="stylesheet" href="{{ page.root }}assets/mouse-mode.css">
+  {% endif %}
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-brand">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <span class="theme-moon" aria-hidden="true">☾</span><span class="theme-sun" aria-hidden="true">☀</span>
+      </button>
+      <a class="brand" href="{{ page.root }}" aria-label="Kravitz Lab home"><img src="{{ page.root }}assets/lab-logo.png" alt="" width="403" height="114"></a>
+    </div>
+    {% if page.home %}<div class="site-tabs">{% endif %}
+    <nav aria-label="Main navigation">
+      <ul>
+        {% assign tabs = 'research people publications talks tools contact' | split: ' ' %}
+        {% for tab in tabs %}
+        <li><a href="{% unless page.home %}{{ page.root }}{% endunless %}#{{ tab }}"{% if page.nav == tab %} aria-current="page"{% endif %}>{{ tab | capitalize }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% if page.home %}
+      <button id="mouseModeToggle" type="button" title="Turn on mouse mode" aria-label="Turn on mouse mode" aria-pressed="false" hidden><span aria-hidden="true">🐁</span></button>
+    </div>
+    {% endif %}
+  </div>
+  {% if page.home %}{% include mouse-runway.html %}{% endif %}
+</header>
+<main id="main" class="wrap">
+{{ content }}
+</main>
+<footer><div class="wrap footer-row">
+  <p><strong>Kravitz Lab</strong> · Washington University in St. Louis · <span class="site-version">v{{ site.site_version }}</span></p>
+  <p><a href="https://github.com/KravitzLab">GitHub</a> · <a href="{% if page.home %}#contact{% else %}{{ page.root }}contact/{% endif %}">Contact</a> · <a href="#top">Back to top ↑</a></p>
+</div></footer>
+</body>
+</html>
