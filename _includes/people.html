@@ -4,83 +4,92 @@
 <section class="section" aria-label="Current members">
   <div class="card-grid">
     <article class="card person">
-      <img src="{{ page.root }}assets/lex.jpg" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/alexxai-lex-kravitz/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Alexxai (Lex) Kravitz</h4>
         <p class="role">Associate Professor</p>
-        <p>Brain circuits that control feeding and body weight, and open-source hardware for neuroscience.</p>
+        {% capture bio %}{% include_relative people/alexxai-lex-kravitz/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:alexxai@wustl.edu">alexxai@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/florian.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/florian-schoukroun/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Florian Schoukroun</h4>
         <p class="role">Postdoctoral Research Associate</p>
-        <p>Neural circuits involved in overeating and obesity.</p>
+        {% capture bio %}{% include_relative people/florian-schoukroun/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:florians@wustl.edu">florians@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/chantelle.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/chantelle-murrell/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Chantelle Murrell</h4>
         <p class="role">Postdoctoral Research Associate</p>
-        <p>Food reinforcement and obesity.</p>
+        {% capture bio %}{% include_relative people/chantelle-murrell/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:murrell@wustl.edu">murrell@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/eric.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/eric-winzenried/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Eric Winzenried</h4>
         <p class="role">Postdoctoral Research Associate</p>
-        <p>How reward circuitry drives eating beyond caloric need.</p>
+        {% capture bio %}{% include_relative people/eric-winzenried/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:winzenried@wustl.edu">winzenried@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/justin.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/justin-wang/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Justin Wang</h4>
         <p class="role">Postdoctoral Research Associate</p>
-        <p>How striatopallidal circuits regulate feeding in the absence of hunger.</p>
+        {% capture bio %}{% include_relative people/justin-wang/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:wangjg@wustl.edu">wangjg@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/william.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/william-bernard-rubio/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>William Bernard Rubio</h4>
         <p class="role">PhD Student, BIDS</p>
-        <p>Machine learning for preclinical mouse models in psychiatry and obesity.</p>
+        {% capture bio %}{% include_relative people/william-bernard-rubio/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:william.b@wustl.edu">william.b@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/yiru.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/yiru-chen/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Yiru Chen</h4>
         <p class="role">Neuroscience Graduate Student</p>
-        <p>Social motivation and how diet affects social behavior.</p>
+        {% capture bio %}{% include_relative people/yiru-chen/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:c.yiru@wustl.edu">c.yiru@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/jordyn.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/jordyn-czarny/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Jordyn Czarny</h4>
         <p class="role">Neuroscience Graduate Student</p>
-        <p>How GLP-1 affects the mesolimbic dopamine system.</p>
+        {% capture bio %}{% include_relative people/jordyn-czarny/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:c.jordyn@wustl.edu">c.jordyn@wustl.edu</a></p>
       </div>
     </article>
     <article class="card person">
-      <img src="{{ page.root }}assets/mason.webp" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/mason-barrett/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Mason Barrett</h4>
         <p class="role">Graduate Student, BME</p>
-        <p>Decision-making and feeding behavior in mice.</p>
+        {% capture bio %}{% include_relative people/mason-barrett/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:barrett.m@wustl.edu">barrett.m@wustl.edu</a></p>
       </div>
     </article>
@@ -90,11 +99,12 @@
   <h3>Collaborators</h3>
   <div class="card-grid">
     <article class="card person">
-      <img src="{{ page.root }}assets/meaghan.jpg" alt="" width="74" height="74" loading="lazy">
+      <img src="{{ page.root }}people/meaghan-creed/photo.jpg" alt="" width="74" height="74" loading="lazy">
       <div>
         <h4>Meaghan Creed</h4>
         <p class="role">Scientific Collaborator</p>
-        <p>Synaptic plasticity in basal ganglia circuits and its role in psychiatric disease.</p>
+        {% capture bio %}{% include_relative people/meaghan-creed/bio.txt %}{% endcapture %}
+        <p>{{ bio | strip | escape }}</p>
         <p><a href="mailto:meaghan.creed@wustl.edu">meaghan.creed@wustl.edu</a></p>
       </div>
     </article>
