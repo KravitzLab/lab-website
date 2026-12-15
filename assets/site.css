@@ -33,8 +33,6 @@ p { margin-top:.7rem }
 .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.03fr); gap:clamp(26px,4vw,68px); align-items:center; padding-block:clamp(60px,8.5vw,125px) clamp(54px,7vw,100px) }
 .hero h1 { max-width:12ch; font-size:clamp(3.4rem,6.45vw,6.75rem) }
 .hero-photo { width:100%; height:auto; border-radius:var(--radius) }
-.hero-photo-dark, [data-theme="dark"] .hero-photo-light { display:none }
-[data-theme="dark"] .hero-photo-dark { display:block }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:23px; align-items:center }
 .button { background:var(--button); color:white; font-weight:700; padding:.61rem 1.05rem; border:1px solid var(--button); border-radius:999px; text-decoration:none }
 .button:hover { background:var(--button-hover); color:white }
@@ -285,3 +283,6 @@ main:not(:has(.section)) { padding-bottom:36px }
     transform:translateY(var(--parallax-y,0px)) scale(1.13);
   }
 }
+
+#hardware > :is(.feature, .tool-grid) { margin-bottom:24px }
+#hardware .feature :is(h3,h4) { font-size:clamp(2rem,4vw,3.3rem) }
