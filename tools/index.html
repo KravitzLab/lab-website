@@ -6,12 +6,13 @@
   <title>Open Source Tools | Kravitz Lab</title>
   <meta name="description" content="FED3, FED4, FEDViz, FPViz, and VPViz from the Kravitz Lab.">
   <script src="../assets/theme.js"></script>
+  <script src="../assets/site.js" defer></script>
   <link rel="stylesheet" href="../assets/site.css">
   <link rel="icon" href="../assets/favicon.png">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header>
+<header class="site-header">
   <div class="wrap header-inner">
     <div class="header-brand">
       <button class="theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
@@ -24,9 +25,12 @@
 </header>
 <main id="main" class="wrap">
 <div class="page-title"><h1>Open Source Tools</h1></div>
+<nav class="jump-nav" aria-label="Tools sections">
+  <a href="#fed">FED</a><a href="#web-tools">Browser tools</a><a href="#hardware">Behavioral hardware</a>
+</nav>
 <section class="feature" id="fed">
   <div><h2>Feeding Experimentation Device</h2><p>FED dispenses pellets and records feeding and nose pokes in the home cage.</p>
-  <div class="actions"><a class="button secondary" href="../fed3/">FED3 tutorials</a><a href="#web-tools">Browser tools</a><a href="../fed3/#fed3-map">FED3 map</a></div></div>
+  <div class="actions"><a class="button secondary" href="../fed3/">FED3 tutorials</a><a href="../fed3/#fed3-map">FED3 map</a></div></div>
   <img src="../assets/fed3-in-cage.webp" alt="A mouse using a FED3 in its home cage" width="1080" height="608">
 </section>
 <section class="section" id="web-tools">
@@ -36,7 +40,7 @@
       <img src="../assets/fedviz-screenshot.webp" alt="FED recording quality-control plots in FEDViz" width="1200" height="750" loading="lazy">
       <div class="tool-card-body">
         <h3>FEDViz</h3>
-        <p>Check FED recordings and compare meals, daily rhythms, and task performance. Inspired by Tom Earnest’s FED3_Viz.</p>
+        <p>Compare meals, daily rhythms, and task performance. Inspired by Tom Earnest’s FED3_Viz.</p>
         <a class="button" href="https://kravitzlab.github.io/FEDViz/">Launch FEDViz</a>
       </div>
     </article>
@@ -52,7 +56,7 @@
       <img src="../assets/vpviz-screenshot.webp" alt="Ventral pallidum cell clusters in the VPViz dataset browser" width="1200" height="750" loading="lazy">
       <div class="tool-card-body">
         <h3>VPViz</h3>
-        <p>Compare gene expression in the ventral pallidum across cell types and species.</p>
+        <p>Compare ventral pallidum gene expression across cell types and species.</p>
         <a class="button" href="https://kravitzlab.github.io/VPViz/">Launch VPViz</a>
       </div>
     </article>
@@ -78,7 +82,7 @@
 </main>
 <footer><div class="wrap footer-row">
   <p><strong>Kravitz Lab</strong> · Washington University in St. Louis</p>
-  <p><a href="https://github.com/KravitzLab">GitHub</a> · <a href="../contact/">Contact</a></p>
+  <p><a href="https://github.com/KravitzLab">GitHub</a> · <a href="../contact/">Contact</a> · <a href="#top">Back to top ↑</a></p>
 </div></footer>
 </body>
 </html>
