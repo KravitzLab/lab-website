@@ -86,7 +86,7 @@ if ('IntersectionObserver' in window && 'animate' in Element.prototype && !motio
       }
     }
   }, { threshold: 0.12 });
-  const panels = document.querySelectorAll('main .story-tile, main .feature, main .tool-card, main .research-story');
+  const panels = document.querySelectorAll('main .feature, main .tool-card, main .research-story');
   for (const panel of panels) {
     if (panel.getBoundingClientRect().top > window.innerHeight) reveal.observe(panel);
   }
