@@ -7,7 +7,9 @@
   <meta name="description" content="The Kravitz Lab studies how brain circuits control feeding, motivation, and decision-making and how these change with diet and obesity.">
   <script src="./assets/theme.js"></script>
   <script src="./assets/site.js" defer></script>
+  <script src="./assets/mouse-mode.js" defer></script>
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/mouse-mode.css">
   <link rel="icon" href="./assets/favicon.png">
 </head>
 <body id="top">
@@ -20,7 +22,31 @@
       </button>
       <a class="brand" href="./" aria-label="Kravitz Lab home"><img src="./assets/lab-logo.png" alt="" width="403" height="114"></a>
     </div>
-    <nav aria-label="Main navigation"><ul><li><a href="#research">Research</a></li><li><a href="#people">People</a></li><li><a href="#publications">Publications</a></li><li><a href="#talks">Talks</a></li><li><a href="#tools">Tools</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <div class="site-tabs">
+      <nav aria-label="Main navigation"><ul><li><a href="#research">Research</a></li><li><a href="#people">People</a></li><li><a href="#publications">Publications</a></li><li><a href="#talks">Talks</a></li><li><a href="#tools">Tools</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+      <button id="mouseModeToggle" type="button" title="Turn on mouse mode" aria-label="Turn on mouse mode" aria-pressed="false" hidden><span aria-hidden="true">🐁</span></button>
+    </div>
+  </div>
+  <div class="mouse-runway" aria-hidden="true" hidden>
+    <div id="mousePatrol" class="mouse-patrol" hidden aria-hidden="true">
+      <svg viewBox="0 0 74 42" width="66" height="38">
+        <g class="mouse-tail">
+          <path d="M22 28 C9 34 5 25 3 32 S10 40 15 36" fill="none" stroke="#ce9d9d" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="mouse-body">
+          <ellipse cx="34" cy="24" rx="17" ry="12" fill="#8d98a4" stroke="#667482" stroke-width=".8"/>
+          <ellipse cx="46" cy="24" rx="11" ry="9" fill="#aab4be"/>
+          <circle cx="45" cy="14" r="7" fill="#929da8" stroke="#667482" stroke-width=".8"/>
+          <circle cx="45" cy="14" r="4.2" fill="#dfb4b7"/>
+          <path d="M49 19 Q59 20 63 27 Q59 31 48 30" fill="#aab4be"/>
+          <circle cx="54" cy="22" r="1.7" fill="#17212b"/>
+          <circle cx="63" cy="27" r="2" fill="#c28e96"/>
+          <path d="M61 26l9 -4 M62 28l9 1 M61 29l8 4" stroke="#8c9ba7" stroke-width=".7" stroke-linecap="round"/>
+          <ellipse class="mouse-foot mouse-foot-a" cx="29" cy="34" rx="6" ry="2.4" fill="#d5a6a8"/>
+          <ellipse class="mouse-foot mouse-foot-b" cx="48" cy="32" rx="5" ry="2.2" fill="#d5a6a8"/>
+        </g>
+      </svg>
+    </div>
   </div>
 </header>
 <main id="main" class="wrap">
@@ -376,7 +402,7 @@
 <!-- End main sections -->
 </main>
 <footer><div class="wrap footer-row">
-  <p><strong>Kravitz Lab</strong> · Washington University in St. Louis · <span class="site-version">v1.2.8</span></p>
+  <p><strong>Kravitz Lab</strong> · Washington University in St. Louis · <span class="site-version">v1.2.9</span></p>
   <p><a href="https://github.com/KravitzLab">GitHub</a> · <a href="#contact">Contact</a> · <a href="#top">Back to top ↑</a></p>
 </div></footer>
 </body>

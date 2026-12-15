@@ -1,0 +1,224 @@
+/* Header control and dedicated lane for the FEDViz mouse animation. */
+.site-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.site-tabs nav {
+  min-width: 0;
+}
+#mouseModeToggle {
+  width: 36px;
+  min-height: 36px;
+  flex: none;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+#mouseModeToggle:hover {
+  background: var(--lilac);
+}
+#mouseModeToggle[aria-pressed='true'] {
+  border-color: var(--purple);
+  background: var(--lilac);
+}
+.mouse-runway {
+  position: relative;
+  height: 52px;
+  overflow: clip;
+}
+
+@media (max-width: 650px) {
+  .site-tabs {
+    width: 100%;
+    gap: 6px;
+  }
+}
+
+.mouse-patrol {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 66px;
+  height: 38px;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+.mouse-patrol[hidden] {
+  display: none !important;
+}
+.mouse-patrol svg {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.mouse-patrol svg .mouse-body {
+  pointer-events: visiblePainted;
+  cursor: pointer;
+}
+.mouse-patrol.fleeing.walking .mouse-body,
+.mouse-patrol.fleeing.walking .mouse-foot-a,
+.mouse-patrol.fleeing.walking .mouse-foot-b {
+  animation-duration: 0.09s;
+}
+.mouse-patrol .mouse-body {
+  transform-origin: 40px 30px;
+}
+.mouse-patrol.walking .mouse-body {
+  animation: mouseBob 0.24s ease-in-out infinite alternate;
+}
+.mouse-patrol.walking .mouse-foot-a {
+  animation: mouseStep 0.24s ease-in-out infinite alternate;
+}
+.mouse-patrol.walking .mouse-foot-b {
+  animation: mouseStep 0.24s ease-in-out infinite alternate-reverse;
+}
+.mouse-patrol.sniffing .mouse-body {
+  animation: mouseSniff 0.38s ease-in-out infinite alternate;
+}
+.mouse-patrol .mouse-tail {
+  transform-origin: 22px 28px;
+  animation: mouseTail 0.8s ease-in-out infinite alternate;
+}
+@keyframes mouseBob {
+  to {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes mouseStep {
+  to {
+    transform: translateX(3px);
+  }
+}
+@keyframes mouseSniff {
+  to {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes mouseTail {
+  to {
+    transform: rotate(8deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mouse-patrol * {
+    animation: none !important;
+  }
+}
+
+.mouse-patrol.royal-vanish svg {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.mouse-patrol.royal-appear svg {
+  animation: royalAppear 0.4s ease-out both;
+}
+.mouse-teleport-burst {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+.mouse-teleport-burst:before {
+  content: '';
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  left: -18px;
+  top: -18px;
+  border: 2px solid #c99aff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px #a85aff,
+    inset 0 0 10px #d9baff;
+  animation: royalRing 0.75s ease-out both;
+}
+.mouse-teleport-burst i {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: #d9baff;
+  clip-path: polygon(
+    50% 0,
+    62% 38%,
+    100% 50%,
+    62% 62%,
+    50% 100%,
+    38% 62%,
+    0 50%,
+    38% 38%
+  );
+  animation: royalSpark 0.72s ease-out var(--delay) both;
+}
+.mouse-teleport-burst i:nth-child(3n) {
+  background: #fff0ff;
+}
+.mouse-teleport-burst i:nth-child(3n + 1) {
+  background: #a266f5;
+}
+.mouse-dropped-crown {
+  position: absolute;
+  width: 20px;
+  height: 17px;
+  z-index: 3;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(-20deg);
+  animation: royalDrop 0.35s ease-out both;
+}
+@keyframes royalDrop {
+  from {
+    transform: translate(-50%, -18px) rotate(20deg);
+  }
+  to {
+    transform: translateX(-50%) rotate(-20deg);
+  }
+}
+@keyframes royalRing {
+  from {
+    opacity: 0.9;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+@keyframes royalSpark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  18% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(0.2);
+  }
+}
+@keyframes royalAppear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mouse-teleport-burst {
+    display: none;
+  }
+  .mouse-patrol.royal-appear svg,
+  .mouse-dropped-crown {
+    animation: none;
+  }
+}
