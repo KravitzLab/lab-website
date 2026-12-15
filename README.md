@@ -18,4 +18,4 @@
 Open [people/](people/) and choose the folder with your name.
 - **Bio:** Open `bio.txt`, click the pencil, and write a sentence or two about your research. It’s plain text.
 - **Photo:** In the same folder, choose **Add file → Upload files** and upload a square JPG named `photo.jpg` to replace your current headshot.
-- **Submit:** Commit the changes to a branch and open a pull request. If you’re updating both files, use the same branch.
+- **Commit your changes:** 
