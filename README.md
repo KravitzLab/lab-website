@@ -1,10 +1,7 @@
-# Kravitz Lab website
+## [View the Kravitz Lab website](https://kravitzlab.github.io/lab-website/)
 
-[View the live site](https://kravitzlab.github.io/lab-website/)
-
-## Where to edit
-
-| Update | File |
+## Organization
+| Description | Location |
 | --- | --- |
 | Lab member photos and bios | [people/](people/) |
 | Profile roles, emails, and alumni | [_includes/people.html](_includes/people.html) |
@@ -15,14 +12,10 @@
 | Contact information | [_includes/contact.html](_includes/contact.html) |
 | Homepage opening text or lab photo | [index.html](index.html) |
 
+---
 
-## Update your photo or bio
-
+## Lab members: update your photo or bio
 Open [people/](people/) and choose the folder with your name.
-
 - **Bio:** Open `bio.txt`, click the pencil, and write a sentence or two about your research. It’s plain text.
 - **Photo:** In the same folder, choose **Add file → Upload files** and upload a square JPG named `photo.jpg` to replace your current headshot.
 - **Submit:** Commit the changes to a branch and open a pull request. If you’re updating both files, use the same branch.
-
-
-For changes that need a new footer version, update `site_version` once in [_config.yml](_config.yml). GitHub Pages builds the site using Jekyll. The common header and footer are in [_layouts/default.html](_layouts/default.html), and shared styles and scripts are in [assets/](assets/).
