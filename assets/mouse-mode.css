@@ -28,9 +28,18 @@
   background: var(--lilac);
 }
 .mouse-runway {
-  position: relative;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  pointer-events: none;
   height: 52px;
   overflow: clip;
+}
+
+/* Keep navigation clickable wherever it overlaps a mouse. */
+.header-inner :is(a, button) {
+  position: relative;
+  z-index: 3;
 }
 
 @media (max-width: 650px) {

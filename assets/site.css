@@ -42,7 +42,8 @@ p { margin-top:.7rem }
 .eyebrow { color:var(--purple); font-size:.78rem; font-weight:750; letter-spacing:.095em; text-transform:uppercase; margin:0 0 16px }
 .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.03fr); gap:clamp(26px,4vw,68px); align-items:center; padding-block:clamp(60px,8.5vw,125px) clamp(54px,7vw,100px) }
 .hero h1 { max-width:12ch }
-.hero figure > a { display:block }
+.hero figcaption { margin-top:.45rem; text-align:right; font-size:.85rem }
+.hero figcaption a { color:var(--muted) }
 .hero-photo { width:100%; height:auto }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:23px; align-items:center }
 .button { background:var(--button); color:white; font-weight:700; padding:.61rem 1.05rem; border:1px solid var(--button); border-radius:999px; text-decoration:none }
