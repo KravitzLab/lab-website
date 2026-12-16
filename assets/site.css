@@ -23,7 +23,7 @@ header { background:var(--white); border-bottom:1px solid var(--line) }
 .brand { flex-shrink:0 }
 .brand img { width:145px }
 nav ul { display:flex; flex-wrap:wrap; list-style:none; gap:8px 26px; padding:0; margin:0 }
-nav a { color:var(--ink); font-size:.9rem; font-weight:650; text-decoration:none; display:block; padding-block:9px }
+nav a { color:var(--ink); font-size:.96rem; font-weight:650; text-decoration:none; display:block; padding-block:9px }
 nav a:hover,nav a[aria-current] { color:var(--purple); text-decoration:underline }
 h1,h2,h3,h4,p,figure { margin:0 }
 h1,h2,h3,h4 { text-wrap:balance; overflow-wrap:break-word }
@@ -83,7 +83,7 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
   .header-inner { align-items:flex-start; flex-direction:column; gap:4px; padding-block:14px 8px }
   .brand img { width:112px }
   nav ul { gap:0 14px }
-  nav a { font-size:.83rem; padding-block:5px }
+  nav a { font-size:.88rem; padding-block:5px }
   .hero,.feature { grid-template-columns:1fr }
   .page-title { padding-block:39px 36px }
   .card-grid { grid-template-columns:1fr }
@@ -167,7 +167,7 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 }
 #circuits,#hardware { border-top:0; padding-top:0 }
 .research-paper .paper-meta { margin:0 0 8px; color:var(--purple); font-size:.82rem; font-weight:670 }
-.research-paper :is(h3,h4) a { color:var(--ink) }
+.research-paper :is(h3,h4) a { color:var(--ink); text-decoration:none }
 .research-paper :is(h3,h4) a:hover { color:var(--purple) }
 @media (max-width:650px) {
   .research-paper-grid { grid-template-columns:1fr }
