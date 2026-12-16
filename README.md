@@ -18,4 +18,5 @@
 Open [people/](people/) and choose the folder with your name.
 - **Bio:** Open `bio.txt`, click the pencil, and write a sentence or two about your research. It’s plain text.
 - **Photo:** In the same folder, choose **Add file → Upload files** and upload a square JPG named `photo.jpg` to replace your current headshot.
-- **Commit your changes.** Make sure not change the bio.txt and photo.jpg filenames or format. 
+- **Commit your changes.** Make sure not change the bio.txt and photo.jpg filenames or format.
+Note that it can take up to 15 minutes for the webpage to update after you make your changes.
