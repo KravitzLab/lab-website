@@ -323,3 +323,33 @@ main:not(:has(.section)) { padding-bottom:36px }
   list-style:none;
   font-size:.9rem;
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .hero {
+    position:relative;
+    isolation:isolate;
+  }
+  .hero::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:radial-gradient(ellipse at 75% calc(45% + var(--hero-glow-offset,0px)),
+      color-mix(in srgb,var(--purple) 13%,transparent),transparent 68%);
+  }
+
+  @supports (animation-timeline:view()) {
+    main img:not(.hero-photo) {
+      animation:scroll-image-fade linear both;
+      animation-timeline:view(block);
+      animation-range:entry 0% exit 100%;
+    }
+    main a:focus-visible img { animation:none }
+
+    @keyframes scroll-image-fade {
+      entry 0%, exit 100% { opacity:.35 }
+      entry 85%, exit 15% { opacity:1 }
+    }
+  }
+}

@@ -9,6 +9,7 @@ const navGroups = Array.from(document.querySelectorAll('.site-header nav, .jump-
   })).filter(item => item.section),
 })).filter(group => group.items.length);
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const hero = document.querySelector('.hero');
 const parallaxFrames = document.querySelectorAll('.parallax-frame');
 let frame = 0;
 
@@ -21,6 +22,10 @@ function paintScroll() {
   }
   const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
   if (!motion.matches) {
+    if (hero) {
+      const offset = Math.min(56, Math.max(0, window.scrollY) * 0.18);
+      hero.style.setProperty('--hero-glow-offset', offset + 'px');
+    }
     for (const panel of parallaxFrames) {
       const { top, bottom, height } = panel.getBoundingClientRect();
       if (bottom < headerBottom || top > window.innerHeight || !height) continue;
