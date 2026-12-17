@@ -94,6 +94,15 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 .editorial-image { width:100%; height:auto; border-radius:12px; background:#211c27 }
 .research-story { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; gap:32px }
 .research-story .editorial-image { max-height:340px; object-fit:contain }
+.rnascope-image {
+  background:transparent;
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:multiply;
+}
+:root[data-theme="dark"] .rnascope-image {
+  filter:none;
+  mix-blend-mode:screen;
+}
 .research-story .circuit-image { background:var(--figure-back) }
 .equipment-image { background:var(--white) }
 .text-column { max-width:68ch }
