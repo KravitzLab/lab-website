@@ -105,6 +105,7 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 }
 .research-story .circuit-image { background:var(--figure-back) }
 .equipment-image { background:var(--white) }
+.equipment-image--transparent { background:transparent }
 .text-column { max-width:68ch }
 .hardware-spotlight { margin-bottom:25px }
 .fed-map { display:block; width:100%; height:clamp(320px,62vw,520px); margin-top:16px; border:1px solid var(--line); border-radius:12px; background:var(--lilac) }
@@ -172,6 +173,19 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 }
 .research-paper:has(.paper-thumb--large) { --paper-thumb-width:30% }
 .paper-thumb { width:100%; height:auto; background:white }
+.paper-thumb--rat {
+  background:transparent;
+  clip-path:polygon(
+    22.35% 9.95%, 37.17% 9.95%, 37.17% 6.72%, 82.30% 7.80%,
+    82.30% 20.43%, 88.72% 20.97%, 87.39% 23.92%, 82.74% 27.15%,
+    87.17% 29.03%, 87.39% 40.59%, 83.41% 42.20%, 83.41% 44.35%,
+    88.72% 45.43%, 89.16% 47.85%, 82.52% 48.66%, 82.30% 73.92%,
+    67.48% 73.92%, 67.48% 88.17%, 53.10% 88.44%, 52.88% 74.46%,
+    48.45% 74.46%, 47.79% 79.57%, 20.35% 79.57%, 20.80% 54.30%,
+    8.85% 54.03%, 8.85% 50.27%, 19.69% 49.73%, 20.35% 48.66%,
+    9.51% 48.92%, 9.73% 46.51%, 21.68% 45.70%
+  );
+}
 :root[data-theme="dark"] .paper-thumb {
   filter:invert(1) hue-rotate(180deg);
   mix-blend-mode:screen;
