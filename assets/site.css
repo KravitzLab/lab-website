@@ -46,6 +46,7 @@ p { margin-top:.7rem }
 .hero figcaption { margin-top:.45rem; text-align:right; font-size:.85rem }
 .hero figcaption a { color:var(--muted) }
 .hero-photo { width:100%; height:auto }
+:root:not([data-theme="dark"]) .hero-photo { background:#000 }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:23px; align-items:center }
 .button { background:var(--button); color:white; font-weight:700; padding:.61rem 1.05rem; border:1px solid var(--button); border-radius:999px; text-decoration:none }
 .button:hover { background:var(--button-hover); color:white }
@@ -173,6 +174,10 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 }
 .research-paper:has(.paper-thumb--large) { --paper-thumb-width:36% }
 .paper-thumb { width:100%; height:auto; background:white }
+:root:not([data-theme="dark"]) .paper-thumb:not(.paper-thumb--rat) {
+  background:transparent;
+  mix-blend-mode:multiply;
+}
 .paper-thumb--rat {
   background:transparent;
   clip-path:polygon(
