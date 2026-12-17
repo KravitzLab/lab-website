@@ -163,7 +163,10 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
 }
 .research-paper:has(.paper-thumb--large) { --paper-thumb-width:30% }
 .paper-thumb { width:100%; height:auto; background:white }
-:root[data-theme="dark"] .paper-thumb { filter:invert(1) hue-rotate(180deg) }
+:root[data-theme="dark"] .paper-thumb {
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
 @media (min-width:901px) {
   .alumni-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
