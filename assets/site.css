@@ -195,6 +195,15 @@ footer { border-top:1px solid var(--line); padding-block:24px; color:var(--muted
   filter:invert(1) hue-rotate(180deg);
   mix-blend-mode:screen;
 }
+:root[data-theme="dark"] .paper-thumb.paper-thumb--original,
+:root:not([data-theme="dark"]) .paper-thumb.paper-thumb--original {
+  background:transparent;
+  filter:none;
+  mix-blend-mode:normal;
+}
+:root[data-theme="dark"] .paper-thumb.paper-thumb--tumbly {
+  filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff);
+}
 @media (min-width:901px) {
   .alumni-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
 }
